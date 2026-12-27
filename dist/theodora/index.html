@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#122d35">
+  <meta name="description" content="《火焰之纹章 万缕千丝》赛奥朵拉篇逐日行动手册。按游戏日期查看限时活动、九人赠礼、十四人职业、交涉和战备。">
+  <title>女王线 · 逐日行动表 | 火纹作战手册</title>
+  <link rel="icon" href="../icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./plan.css">
+  <script type="module" src="./app.mjs"></script>
+</head>
+<body id="top">
+<a class="skip" href="#actions">跳到行动清单</a>
+<header><div class="wrap topline">
+  <a class="logo" href="./"><img src="../icon.svg" width="33" height="33" alt="">火纹作战手册</a>
+  <nav aria-label="攻略导航">
+    <a href="#calendar">时间表</a>
+    <a href="./guide.html#hire">招募</a><a href="./guide.html#jobs">转职</a><a href="./guide.html#deploy">战备</a>
+    <a href="./guide.html#dlc">DLC</a>
+  </nav>
+  <a class="old" href="../">凯伊线 <span aria-hidden="true">↗</span></a>
+</div></header>
+<main class="wrap">
+  <section class="hero" aria-labelledby="route">
+    <div class="banner">
+      <p class="strap"><span class="diamond"></span> 赛奥朵拉篇　 /　困难 · 经典</p>
+      <h1 id="route">女王线<span>逐日行动表</span></h1>
+      <p class="sub">第三条路线　·　兵种已解锁　·　含扩充票</p>
+    </div>
+    <div class="selection interactive">
+      <div class="selects">
+        <label>当前章节<select id="chapter" aria-label="当前章节"></select></label>
+        <div class="datebox">
+          <label for="date" id="datecaption">游戏内日期</label>
+          <div class="stepper"><button id="prev" aria-label="上一可行动日" title="上一可行动日">‹</button><select id="date" aria-label="游戏内日期"></select><button id="next" aria-label="下一可行动日" title="下一可行动日">›</button></div>
+        </div>
+        <label>名声等级<select id="fame" aria-label="名声等级"></select></label>
+      </div>
+      <p id="datehint">选游戏日期看当日安排。未填名声时按建议章节提醒。</p>
+    </div>
+  </section>
+  <div class="interactive">
+    <div id="warning" class="notice" hidden></div>
+    <section id="pinned" aria-label="限时提醒"></section>
+    <div class="cols">
+      <div class="actions" id="actions">
+        <div class="heading"><div><span id="dayno"></span><h2 id="daytitle" aria-live="polite"></h2></div><button type="button" class="quiet" id="trim" aria-pressed="false">隐藏已办</button></div>
+        <p id="opening"></p>
+        <div id="topics"></div>
+        <p class="jump"><a href="#calendar">查看全部日期 ↓</a><button id="advance" class="nextEvent"></button></p>
+      </div>
+      <aside aria-label="队伍与近期安排">
+        <section class="unitboard sidecard">
+          <div class="headrow"><h2>主力入队</h2><a href="./guide.html#hire">查招募条件 ↗</a></div>
+          <div class="score"><span id="tally">0</span> / 14 人</div>
+          <div id="roster"></div>
+          <p class="micro">点人名标记或撤销入队，与招募表共用进度。</p>
+        </section>
+        <section class="sidecard"><div class="headrow"><h2>接下来</h2><a href="#calendar">全部日期 ↓</a></div><div id="preview"></div></section>
+        <section class="sidecard" id="ranks">
+          <div class="headrow"><h2>与女王的支援</h2><a href="./guide.html#hire">礼物表 ↗</a></div>
+          <div id="supports"></div>
+          <p class="micro">填游戏中的数字等级。支援 2 要累计 400 点，支援 3 要 1,400 点。达标后会停止每周催送。</p>
+        </section>
+        <section class="sidecard">
+          <div class="headrow"><h2>出击与培养</h2><a href="./guide.html#deploy">看分队 ↗</a></div>
+          <div id="battle"></div>
+        </section>
+      </aside>
+    </div>
+  </div>
+  <noscript><p class="notice">下方是完整时间表。逐日筛选、勾选保存需要启用 JavaScript。也可以直接使用<a href="./Theodora-14.pdf">五页 PDF 手册</a>。</p></noscript>
+  <section class="sheet" id="calendar">
+    <div class="headrow"><h2>全路线时间表</h2><a href="#top">回到选日 ↑</a></div>
+    <p>点日期切换到当天。招募章节是建议，名声和支援达标即可提前办。日期跳过的部分没有自由行动。</p>
+    <ol class="timeline" id="timeline">
+      <li data-day="1"><a href="?date=ch1"><time>第 1 章</time><span>开局三人，先探索宫殿</span></a></li>
+      <li data-day="2"><a href="?date=ch2"><time>第 2 章</time><span>抢回避阵，保护后排，击败达洋</span></a></li>
+      <li data-day="3"><a href="?date=ch3"><time>第 3 章</time><span>拿金块后再打伊蒂</span></a></li>
+      <li data-day="301"><a href="?date=03-01"><time>3/1–3/7</time><span>五人集结，领衣服和试作品 11 号</span></a></li>
+      <li data-day="308"><a href="?date=03-08"><time>3/8–3/21</time><span>开始送礼，招索绯雅和诺克裘拉</span></a></li>
+      <li data-day="322"><a href="?date=03-22"><time>3/22–4/20</time><span>冲名声 5，接西洛可委托，换第一把铁弓</span></a></li>
+      <li data-day="406"><a href="?date=04-06"><time>4/6 晚上</time><span>18:00 去水晶宫，赢特别赛得 500 名声</span></a></li>
+      <li data-day="411"><a href="?date=04-11"><time>4/11</time><span>奥琳琵娅生日，留一次周礼</span></a></li>
+      <li data-day="416"><a href="?date=04-16"><time>4/16</time><span>卡塔妮雅生日，留一次周礼</span></a></li>
+      <li data-day="421"><a href="?date=04-21"><time>4/21–5/28</time><span>给哪吒交肉，换第二把铁弓</span></a></li>
+      <li data-day="601"><a href="?date=06-01"><time>6/1–6/30</time><span>收两名飞兵，换第三把铁弓</span></a></li>
+      <li data-day="701"><a href="?date=07-01"><time>7/1–7/31</time><span>努佐收铁弓，班迪兹等名声 8</span></a></li>
+      <li data-day="825"><a href="?date=08-25"><time>8/25–9/16</time><span>补上级票，做奥琳琵娅三次委托</span></a></li>
+      <li data-day="902"><a href="?date=09-02"><time>9/2–9/8</time><span>蕾达外传，先办完琐事再跳到 9/9</span></a></li>
+      <li data-day="909"><a href="?date=09-09"><time>9/9–9/15</time><span>检查借船，海上采集要先做</span></a></li>
+      <li data-day="917"><a href="?date=09-17"><time>9/17 起</time><span>先接谭利穆恩，再找贝特兰</span></a></li>
+      <li data-day="924"><a href="?date=09-24"><time>9/24–10/5</time><span>安娜外传，其他线完成过可跳过</span></a></li>
+      <li data-day="928"><a href="?date=09-28"><time>9/28 晚上</time><span>借过船就回帝都看后续</span></a></li>
+      <li data-day="1001"><a href="?date=10-01"><time>10/1–10/10</time><span>第二次接取马车外传，尽快回报</span></a></li>
+      <li data-day="1011"><a href="?date=10-11"><time>10/11–10/15</time><span>交付马车任务，收齐 14 人</span></a></li>
+      <li data-day="1016"><a href="?date=10-16"><time>10/16 起</time><span>先去斗技场前接迪托利希外传</span></a></li>
+      <li data-day="1018"><a href="?date=10-18"><time>10/18 起</time><span>欧露赫露外传，出城办完再整备</span></a></li>
+      <li data-day="1022"><a href="?date=10-22"><time>10/22</time><span>凯伊对话最迟 10/22，务必放最后</span></a></li>
+      <li data-day="1024"><a href="?date=10-24"><time>10/24 离城前</time><span>补招、随身物品和最后检查</span></a></li>
+      <li data-day="1100"><a href="?date=war"><time>战争篇</time><span>首战十人，第二章起两队各七人</span></a></li>
+    </ol>
+  </section>
+  <section class="sheet" id="guide">
+    <div class="headrow"><h2>十四人作战手册</h2><a href="./Theodora-14.pdf" download>下载 PDF ↓</a></div>
+    <div class="guided">
+      <a href="./guide.html#hire"><b>01　招募与礼物</b><span>首礼、交涉和委托</span></a>
+      <a href="./guide.html#jobs"><b>02　转职路线</b><span>训练目标和专属技能</span></a>
+      <a href="./guide.html#deploy"><b>03　出击与战备</b><span>材料、名额和两队分工</span></a>
+      <a href="./guide.html#other"><b>04　补招速查</b><span>另外 30 人的入队条件</span></a>
+      <a href="./guide.html#dlc"><b>05　扩充票</b><span>服装、强化和安娜</span></a>
+    </div>
+  </section>
+  <details class="sheet refs"><summary>资料、日期与使用说明</summary>
+    <p>按游戏第一部的自由行动日排表。第 1–3 章及战争篇按剧情提示。每周送礼按游戏里的周日刷新，时间不会跟着现实日期走。日程按目标给建议，游戏可能因人物出勤、答复或主线任务跳日。</p>
+    <p>本表不读取游戏存档。网页与同站作战手册共用首礼、加入、战备、委托和指定装备的勾选。保存在本浏览器的记录不会自动传到其他设备或离线文件。选好日期后，点页尾按钮可复制当天链接，链接里不含勾选记录。</p>
+    <p>卡塔妮雅、班迪兹的初见日期在资料中相差一章。分别从第 5、6 章开始查人物名单，没见到就下章再看。迪托利希、欧露赫露外传按较早的建议日安排。游戏日志优先。</p>
+    <div class="refslinks">
+      <a href="https://gamewith.jp/fefw/577182">第 2 章流程</a>
+      <a href="https://annasnotebook.net/walkthrough/theodora-02/">达洋战与轰土</a>
+      <a href="https://gamewith.jp/fefw/577227">第 3 章流程</a>
+      <a href="https://annasnotebook.net/walkthrough/theodora-04/">第 4 章教学</a>
+      <a href="https://annasnotebook.net/walkthrough/theodora-05/">第 5 章教学</a>
+      <a href="https://yuphastemple.com/zh-hans/calendar/theodora/">逐章日历</a>
+      <a href="https://gamewith.jp/fefw/577331">日文日期对照</a>
+      <a href="https://yuphastemple.com/zh-hans/theodora-recruitment/">女王线招募条件</a>
+      <a href="https://annasnotebook.net/guides/theodora-walkthrough/">剧情与交付</a>
+      <a href="https://gamewith.jp/fefw/577377">第 6 章特别赛</a>
+      <a href="https://gamewith.jp/fefw/577803">蕾达跳日</a>
+      <a href="https://annasnotebook.net/route/paralogues/">外传时限</a>
+      <a href="https://annasnotebook.net/recruit/affinity/">每周活动</a>
+      <a href="https://annasnotebook.net/bonds/gifts/">生日与礼物</a>
+      <a href="https://annasnotebook.net/mechanics/renown/">名声奖励</a>
+      <a href="https://yuphastemple.com/zh-hans/?item=iron-bow">铁弓交换</a>
+      <a href="https://www.nintendo.com/jp/games/switch2/aacsa/products/dlc.html">任天堂扩充票</a>
+    </div>
+  </details>
+  <footer><span>非官方攻略　·　资料核对 2026.12.27</span><button id="share" class="quiet interactive">复制当天链接</button><a href="#top">回到顶部 ↑</a></footer>
+  <div id="notice" role="status" aria-live="polite"></div>
+</main>
+</body>
+</html>

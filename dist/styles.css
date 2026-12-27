@@ -12,3 +12,7 @@
 .plan-split{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin:22px 0}.plan-split>article{background:#fff;border:1px solid var(--line);padding:24px}.plan-split h3{font-size:1.1rem}.plan-split p{font-size:.95rem}.plan-split p:last-child{margin-bottom:0}.roster-table{margin-bottom:20px}.roster-table th:first-child{min-width:170px}.character{scroll-margin-top:155px}.character>p{font-size:.95rem}.character h4{font-size:.9rem;color:var(--blue);margin:17px 0 5px}.character .class-path{font-size:.9rem}.later{padding:14px 16px;background:#eef3f5;border-left:3px solid var(--blue);margin:16px 0}.later b{font-size:.8rem;color:var(--muted)}.later p{margin:5px 0 0}.reserve h3{margin-top:10px}.wide-detail .weight-guide{border:0;padding:12px 0;margin:0}.source-inline a{overflow-wrap:anywhere}
 @media(max-width:580px){.plan-split{grid-template-columns:1fr}.plan-split>article{padding:20px}.roster-table th:first-child{min-width:135px}.roster-table td:last-child{min-width:190px}.character h3 small{display:block;margin:3px 0 0}}
 @media print{.plan-split{display:block}.character,.plan-split>article{break-inside:avoid}.detail-body{display:block}}
+.topbar .route-switch{display:inline-block;color:#ffdc9d;font-weight:700;font-size:14px;border:1px solid #b29766;border-radius:6px;padding:6px 12px;text-decoration:none;white-space:nowrap}
+.topbar .route-switch:hover,.topbar .route-switch:focus-visible{background:#ffdc9d;color:#172c34}
+.other-routes a{font-size:14px}
+@media(max-width:480px){.topbar .route-switch{font-size:13px;padding:6px 8px}}

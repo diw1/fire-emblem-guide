@@ -1,35 +1,35 @@
-# 火纹作战手册 · 凯伊线
+# 火纹作战手册
 
-《火焰纹章：万缕千丝 / 万紫千红》的中文速查攻略，面向有系列经验的困难经典玩家。
+《火焰之纹章 万缕千丝 / 万紫千红》困难经典中文攻略。网页使用游戏内日期。
 
-2026-09-29 收尾培养版：按用户第一条路线临近结束的进度重写，推荐 8 名重点主力与 2 名轮换，包含个人转职方向、理由、技能门槛、临近通关的投入取舍和补人方案。将凯线当前可用职业与后续篇章目标明确分开；具体章节、角色名单与等级尚未提供。保留重量与攻速说明，另外三条路线尚未编写。
+- [赛奥朵拉篇 · 逐日行动表](https://diw1.github.io/fire-emblem-guide/theodora/) 依游戏章节和日期列出主战、赠礼、交涉、战备和外传。
+- [女王线 · 十四人作战手册](https://diw1.github.io/fire-emblem-guide/theodora/guide.html) 包含十四人转职、出击队、三十人补招条件和扩充票清单，也可[下载五页 PDF](https://diw1.github.io/fire-emblem-guide/theodora/Theodora-14.pdf)。
+- [凯伊篇 · 收尾培养](https://diw1.github.io/fire-emblem-guide/) 适合第一条路线临近结束时核对主力、轮换与职业投入。原有章节链接保持不变。
 
-## 网站
+## 女王线日程
 
-https://diw1.github.io/fire-emblem-guide/
+前三章按剧情推进。第 4 至 12 章可以选自由行动日。填入名声与女王的数字支援等级后，页面会调整提示。未填名声时按建议章节排列。下一节点包含近期周日、生日、限时事件及主战前检查。
+
+日程与同站作战手册共用部分勾选。记录保存在浏览器的本地存储中，不读取存档、不跨设备同步。打开无参数地址可继续上次选择，分享指定位置时用 `?date=ch2`、`?date=03-08` 或 `?date=war`。分享链接不带勾选数据。
 
 ## 本地预览
 
-需要 Node.js 20 或更新版本，无第三方依赖。
+使用 Node.js 20 或更新版本，无第三方运行时依赖。
 
 ```sh
 node scripts/validate.mjs
 node scripts/serve.mjs
 ```
 
-打开 http://127.0.0.1:4187 。
+打开 [预览首页](http://127.0.0.1:4187/) 或 [女王线日程](http://127.0.0.1:4187/theodora/)。
 
-## 发布
+## 发布与维护
 
-推送 `main` 或手动运行 `Deploy guide to GitHub Pages` 工作流，校验后上传 `dist/` 并发布到 GitHub Pages。仓库 Pages 的 Build and deployment Source 设置为 GitHub Actions。
+推送到 main 后，仓库现有的 Pages 工作流会先运行校验，再发布 dist 目录。也可以手动运行 Deploy guide to GitHub Pages。
 
-## 内容维护
+- `dist/index.html` 和 `dist/styles.css` 保留凯伊篇。
+- `dist/theodora/route.mjs` 记录人物、日期、招募条件与战备数据。
+- `dist/theodora/app.mjs` 管理当日任务和本地进度。静态时间表和作战手册可在关闭脚本时阅读。
+- `scripts/validate.mjs` 校验链接、可发布文件、章节与日期、出击名单和部分事件条件。
 
-- 页面及攻略：`dist/index.html`
-- 响应式样式：`dist/styles.css`
-- 部署：`.github/workflows/pages.yml`
-- 文本和资源完整性校验：`scripts/validate.mjs`
-
-区分来源记载与配队建议；不把未确认的日期推断成章节，不把计划描述为已完成。每条攻略保留来源链接和资料日期。无需外部字体、图片 CDN 或前端框架，页面阅读、目录导航及折叠内容不依赖 JavaScript。
-
-本项目为非官方攻略，与 Nintendo / Intelligent Systems 无关联。未包含游戏原图、游戏文件或其他对话资料。
+本项目为非官方攻略，与 Nintendo 或 Intelligent Systems 无关联。各页保留资料链接，招募目标章节与配队为攻略建议。未包含游戏文件和游戏原图。
