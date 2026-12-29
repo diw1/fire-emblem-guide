@@ -16,8 +16,8 @@
   <a class="logo" href="./"><img src="../icon.svg" width="33" height="33" alt="">火纹作战手册</a>
   <nav aria-label="攻略导航">
     <a href="#calendar">时间表</a>
-    <a href="./guide.html#hire">招募</a><a href="./guide.html#jobs">转职</a><a href="./guide.html#deploy">战备</a>
-    <a href="./guide.html#dlc">DLC</a>
+    <a href="./guide.html#hire">招募</a><a href="./guide.html#jobs">转职</a><a id="fieldlink" href="./supply.html">战备招兵</a>
+    <a id="gearlink" href="./supply.html#clothes">DLC</a>
   </nav>
   <a class="old" href="../">凯伊线 <span aria-hidden="true">↗</span></a>
 </div></header>
@@ -43,6 +43,22 @@
   <div class="interactive">
     <div id="warning" class="notice" hidden></div>
     <section id="pinned" aria-label="限时提醒"></section>
+    <section id="team" class="team" aria-labelledby="teamTitle" hidden>
+      <div class="team-bar">
+        <label for="teamChoice" id="teamTitle">十四人阵容</label>
+        <select id="teamChoice" aria-label="十四人阵容">
+          <option value="dadao">早招大刀 · 保留努佐</option>
+          <option value="early">早招两人 · 大刀＋皮特鲁</option>
+          <option value="peter">早招皮特鲁 · 保留班迪兹</option>
+          <option value="original">原阵容 · 努佐＋班迪兹</option>
+        </select>
+      </div>
+      <p id="teamNote"></p><a class="team-help" href="#early">对比人选、礼物和转职 ↓</a>
+    </section>
+    <div id="brief" hidden>
+      <div><strong id="briefTitle"></strong><p id="briefText"></p></div>
+      <a id="briefGo" href="./supply.html">派兵与路线 →</a>
+    </div>
     <div class="cols">
       <div class="actions" id="actions">
         <div class="heading"><div><span id="dayno"></span><h2 id="daytitle" aria-live="polite"></h2></div><button type="button" class="quiet" id="trim" aria-pressed="false">隐藏已办</button></div>
@@ -71,6 +87,30 @@
     </div>
   </div>
   <noscript><p class="notice">下方是完整时间表。逐日筛选、勾选保存需要启用 JavaScript。也可以直接使用<a href="./Theodora-14.pdf">五页 PDF 手册</a>。</p></noscript>
+  <section class="sheet early" id="early">
+    <div class="headrow"><h2>第 9 章之前，谁值得先练？</h2><a href="#team">切换阵容 ↑</a></div>
+    <p>第 5～7 章主战各 6 人，第 8 章 8 人，第 9 章又减到 7 人。先练女王、莉利安、索绯雅和波拿帕尔特。挡路用托比亚斯，赶路用莱桑达。遇到慢速物理敌人，可把其中一席给大刀。名声 5 先看西洛可，再看大刀。</p>
+    <div class="alt-grid">
+      <article id="unit15">
+        <small>换班迪兹　／　名声 5 · 支援 2</small>
+        <h3>大刀 · 重斧打手</h3>
+        <p><b>第 5 章就送。</b>下层酒馆买微甜的烤点心 30G。想快点升到支援 2，露天市场有《东方恋爱见闻录》就买一本 300G，搭配和女王同桌聚餐。5/4 是生日。</p>
+        <p><b>交 2 条柯夏鲁雀鳝。</b>西边大桥收白鳟时留鱼，缺了去南边柯夏鲁湖。第 9 章还要交 10 条，合计 12 条。入队后把库存减 2。</p>
+        <p><b>斧 C 土匪 → 斧 B 勇士 → 斧 A 战斗将领。</b>托比亚斯已能守路口，优先练斧输出。看预测，双方都不能追击时攻击 +5。避开法师和能追击他的快剑，队里会少一辆战车。</p>
+        <div><a href="https://annasnotebook.net/characters/dadao/">能力与职业 ↗</a>　<a href="https://yuphastemple.com/zh-hans/map/kothar-lake/">湖的位置 ↗</a></div>
+      </article>
+      <article id="unit16">
+        <small>换努佐　／　名声 7 · 支援 3</small>
+        <h3>皮特鲁 · 远程战技</h3>
+        <p><b>想要第二弓才投。</b>第 5 章开始送微甜的烤点心 30G 或鱼酱 50G。赶支援可送露天市场的精美的装饰用箭 600G。和卡塔妮雅同时达标时优先补飞兵。</p>
+        <p><b>交涉后去艾基纳山。</b>先接「皮特鲁的要求」，取幻之津吉，再回帝都交给他。名声慢的话未必比努佐早，预计到第 9 章还差很多就保留努佐。</p>
+        <p><b>箭 C 弓箭手 → 箭 B 狙击手 → 箭 A 宗师射手。</b>弓战技射程 +1，普通攻击不加。试作品 11 号仍给莉利安。选皮特鲁可以省下三把铁弓和换弓用的 18 朵菱花。</p>
+        <div><a href="https://annasnotebook.net/characters/peter/">能力与职业 ↗</a>　<a href="https://yuphastemple.com/zh-hans/quests/?quest=peters-request">委托地点 ↗</a></div>
+      </article>
+    </div>
+    <p><b>原来的两人何时能来？</b>努佐要到第 9 章 7/1，入队等级 25，名声 6、支援 1、铁弓 ×3。班迪兹第 6～7 章查名单，名声 8、支援 1 能邀就邀。原计划的第 9 章是建议时间。奥琳琵娅名声 9、支援 3，交三次委托，保留作分队远疗，前期由索绯雅和西洛可接手。</p>
+    <p class="micro">这里选的阵容会同步调整逐日招募、送礼、出击、战备提醒。切换时分别保留进度。旧版招募大表与五页 PDF 保留原阵容。<a href="https://yuphastemple.com/zh-hans/theodora-recruitment/">女王线招募条件 ↗</a>　<a href="https://www.reddit.com/r/FE_Fortunes_Weave/comments/1xmca33/amount_of_deployment_slots_per_chapter_in_all/">出击人数记录 ↗</a></p>
+  </section>
   <section class="sheet" id="calendar">
     <div class="headrow"><h2>全路线时间表</h2><a href="#top">回到选日 ↑</a></div>
     <p>点日期切换到当天。招募章节是建议，名声和支援达标即可提前办。日期跳过的部分没有自由行动。</p>
@@ -80,20 +120,38 @@
       <li data-day="3"><a href="?date=ch3"><time>第 3 章</time><span>拿金块后再打伊蒂</span></a></li>
       <li data-day="301"><a href="?date=03-01"><time>3/1–3/7</time><span>五人集结，领衣服和试作品 11 号</span></a></li>
       <li data-day="308"><a href="?date=03-08"><time>3/8–3/21</time><span>开始送礼，招索绯雅和诺克裘拉</span></a></li>
-      <li data-day="322"><a href="?date=03-22"><time>3/22–4/20</time><span>冲名声 5，接西洛可委托，换第一把铁弓</span></a></li>
+      <li data-day="313"><a href="?date=03-13"><time>3/13 周二</time><span>马兹祭，旅舍东北看爱娜特莉亚占卜</span></a></li>
+      <li data-day="315"><a href="?date=03-15"><time>3/15 周四</time><span>没看占卜就去市街北边，支线别等到最后一晚</span></a></li>
+      <li data-day="320"><a href="?date=03-20"><time>3/20 周二</time><span>最后一次占卜机会，白天回报夜间任务</span></a></li>
+      <li data-day="321"><a href="?date=03-21"><time>3/21 中午</time><span>主战前确认索绯雅入队，战备可以跨章交</span></a></li>
+      <li data-day="322"><a href="?date=03-22"><time>3/22–4/20</time><span>雷基亚镇招兵，换第一把铁弓，先和波拿帕尔特说话</span></a></li>
+      <li data-day="329"><a href="?date=03-29"><time>3/29</time><span>莱桑达生日，顺路送鬃毛饰品</span></a></li>
+      <li data-day="405"><a href="?date=04-05"><time>4/5</time><span>建议先回帝都，次日晚上有特别赛</span></a></li>
       <li data-day="406"><a href="?date=04-06"><time>4/6 晚上</time><span>18:00 去水晶宫，赢特别赛得 500 名声</span></a></li>
+      <li data-day="408"><a href="?date=04-08"><time>4/8 周日</time><span>波拿帕尔特生日，留奥琳琵娅的周礼</span></a></li>
+      <li data-day="410"><a href="?date=04-10"><time>4/10 中午</time><span>斗技场观战，全员枪术 +15、马术 +10</span></a></li>
       <li data-day="411"><a href="?date=04-11"><time>4/11</time><span>奥琳琵娅生日，留一次周礼</span></a></li>
+      <li data-day="415"><a href="?date=04-15"><time>4/15 周日</time><span>卡塔妮雅的本周礼物先别送</span></a></li>
       <li data-day="416"><a href="?date=04-16"><time>4/16</time><span>卡塔妮雅生日，留一次周礼</span></a></li>
+      <li data-day="419"><a href="?date=04-19"><time>4/19</time><span>建议今天前交完第三线支线，检查魂之结晶和大粒虫珍珠</span></a></li>
+      <li data-day="420"><a href="?date=04-20"><time>4/20</time><span>按任务倒计时开战，战备可留到下章</span></a></li>
       <li data-day="421"><a href="?date=04-21"><time>4/21–5/28</time><span>给哪吒交肉，换第二把铁弓</span></a></li>
+      <li data-day="507"><a href="?date=05-07"><time>5/7 中午</time><span>斗技场观战，补弓术、重装术经验</span></a></li>
       <li data-day="601"><a href="?date=06-01"><time>6/1–6/30</time><span>收两名飞兵，换第三把铁弓</span></a></li>
+      <li data-day="615"><a href="?date=06-15"><time>6/15 中午</time><span>斗技场观战，补斧术、马术经验</span></a></li>
       <li data-day="701"><a href="?date=07-01"><time>7/1–7/31</time><span>努佐收铁弓，班迪兹等名声 8</span></a></li>
+      <li data-day="709"><a href="?date=07-09"><time>7/9 中午</time><span>斗技场观战，补剑术、弓术经验</span></a></li>
+      <li data-day="710"><a href="?date=07-10"><time>7/10 中午</time><span>斗技场观战，补斧术、格斗术经验</span></a></li>
       <li data-day="825"><a href="?date=08-25"><time>8/25–9/16</time><span>补上级票，做奥琳琵娅三次委托</span></a></li>
+      <li data-day="901"><a href="?date=09-01"><time>9/1 中午</time><span>斗技场观战，补剑术、马术经验</span></a></li>
       <li data-day="902"><a href="?date=09-02"><time>9/2–9/8</time><span>蕾达外传，先办完琐事再跳到 9/9</span></a></li>
       <li data-day="909"><a href="?date=09-09"><time>9/9–9/15</time><span>检查借船，海上采集要先做</span></a></li>
       <li data-day="917"><a href="?date=09-17"><time>9/17 起</time><span>先接谭利穆恩，再找贝特兰</span></a></li>
       <li data-day="924"><a href="?date=09-24"><time>9/24–10/5</time><span>安娜外传，其他线完成过可跳过</span></a></li>
+      <li data-day="927"><a href="?date=09-27"><time>9/27 中午</time><span>斗技场观战，补斧术、白魔术经验</span></a></li>
       <li data-day="928"><a href="?date=09-28"><time>9/28 晚上</time><span>借过船就回帝都看后续</span></a></li>
       <li data-day="1001"><a href="?date=10-01"><time>10/1–10/10</time><span>第二次接取马车外传，尽快回报</span></a></li>
+      <li data-day="1004"><a href="?date=10-04"><time>10/4 中午</time><span>斗技场观战，补剑术、格斗术经验</span></a></li>
       <li data-day="1011"><a href="?date=10-11"><time>10/11–10/15</time><span>交付马车任务，收齐 14 人</span></a></li>
       <li data-day="1016"><a href="?date=10-16"><time>10/16 起</time><span>先去斗技场前接迪托利希外传</span></a></li>
       <li data-day="1018"><a href="?date=10-18"><time>10/18 起</time><span>欧露赫露外传，出城办完再整备</span></a></li>
@@ -108,12 +166,13 @@
       <a href="./guide.html#hire"><b>01　招募与礼物</b><span>首礼、交涉和委托</span></a>
       <a href="./guide.html#jobs"><b>02　转职路线</b><span>训练目标和专属技能</span></a>
       <a href="./guide.html#deploy"><b>03　出击与战备</b><span>材料、名额和两队分工</span></a>
+      <a href="./supply.html"><b>战备与招兵</b><span>派兵路线、库存与限时事件</span></a>
       <a href="./guide.html#other"><b>04　补招速查</b><span>另外 30 人的入队条件</span></a>
       <a href="./guide.html#dlc"><b>05　扩充票</b><span>服装、强化和安娜</span></a>
     </div>
   </section>
   <details class="sheet refs"><summary>资料、日期与使用说明</summary>
-    <p>按游戏第一部的自由行动日排表。第 1–3 章及战争篇按剧情提示。每周送礼按游戏里的周日刷新，时间不会跟着现实日期走。日程按目标给建议，游戏可能因人物出勤、答复或主线任务跳日。</p>
+    <p>按游戏第一部的自由行动日排表。第 1–3 章及战争篇按剧情提示。每周活动在游戏内周日和换章时刷新，时间不会跟着现实日期走。日程按目标给建议，游戏可能因人物出勤、答复或主线任务跳日。</p>
     <p>本表不读取游戏存档。网页与同站作战手册共用首礼、加入、战备、委托和指定装备的勾选。保存在本浏览器的记录不会自动传到其他设备或离线文件。选好日期后，点页尾按钮可复制当天链接，链接里不含勾选记录。</p>
     <p>卡塔妮雅、班迪兹的初见日期在资料中相差一章。分别从第 5、6 章开始查人物名单，没见到就下章再看。迪托利希、欧露赫露外传按较早的建议日安排。游戏日志优先。</p>
     <div class="refslinks">
@@ -122,6 +181,10 @@
       <a href="https://gamewith.jp/fefw/577227">第 3 章流程</a>
       <a href="https://annasnotebook.net/walkthrough/theodora-04/">第 4 章教学</a>
       <a href="https://annasnotebook.net/walkthrough/theodora-05/">第 5 章教学</a>
+      <a href="./supply.html#refs">采集、招兵与限时事件资料</a>
+      <a href="https://gamewith.jp/fefw/579266">隐藏事件条件</a>
+      <a href="https://annasnotebook.net/mechanics/free-time/">活动与换章刷新</a>
+      <a href="https://note.com/yaoya_neko/n/n8a4e9ed94bb2">全线观战时段</a>
       <a href="https://yuphastemple.com/zh-hans/calendar/theodora/">逐章日历</a>
       <a href="https://gamewith.jp/fefw/577331">日文日期对照</a>
       <a href="https://yuphastemple.com/zh-hans/theodora-recruitment/">女王线招募条件</a>
@@ -136,7 +199,7 @@
       <a href="https://www.nintendo.com/jp/games/switch2/aacsa/products/dlc.html">任天堂扩充票</a>
     </div>
   </details>
-  <footer><span>非官方攻略　·　资料核对 2026.12.27</span><button id="share" class="quiet interactive">复制当天链接</button><a href="#top">回到顶部 ↑</a></footer>
+  <footer><span>非官方攻略　·　资料核对 2026.12.29</span><button id="share" class="quiet interactive">复制当天链接</button><a href="#top">回到顶部 ↑</a></footer>
   <div id="notice" role="status" aria-live="polite"></div>
 </main>
 </body>

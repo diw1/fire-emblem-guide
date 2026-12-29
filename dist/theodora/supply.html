@@ -1,0 +1,393 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#122d35">
+  <meta name="description" content="赛奥朵拉篇 · 战备增强与招兵路线。查十四项战备、名声、帝都出发方向、联动任务与第 5、6 章限时活动。">
+  <title>战备与招兵 · 女王线 | 火纹作战手册</title>
+  <link rel="icon" href="../icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./plan.css">
+  <link rel="stylesheet" href="./supply.css">
+  <script type="module" src="./supply.mjs"></script>
+</head>
+<body id="top">
+<a class="skip" href="#timing">跳到限时活动</a>
+<header><div class="wrap topline">
+  <a id="home" class="logo" href="./"><img src="../icon.svg" width="32" height="32" alt="">女王线日程</a>
+  <nav aria-label="本页导航">
+    <a href="#timing">限时</a><a href="#trails">路线</a><a href="#army">招兵</a><a href="#stock">战备</a><a href="#clothes">服装</a>
+  </nav>
+  <a class="old" href="./Theodora-field.pdf" download>下载 PDF ↓</a>
+</div></header>
+<main class="wrap">
+  <section class="hero" aria-labelledby="title">
+    <div class="banner">
+      <p class="strap"><span class="diamond"></span> 赛奥朵拉篇　/　第一部</p>
+      <h1 id="title">战备与招兵</h1>
+      <p class="sub">14 项战备　·　29 处招兵点　·　四套服装</p>
+    </div>
+    <div class="selection interactive">
+      <div class="selects">
+        <label>当前章节<select id="chapter"></select></label>
+        <label>名声等级<select id="fame"></select></label>
+        <label>距升级还差<input id="gap" type="number" inputmode="numeric" placeholder="选填点数" min="0" max="1000"></label>
+      </div>
+      <p id="datehint">按游戏任务菜单填写名声。切换章节只供预览。</p>
+    </div>
+  </section>
+  <p class="notice" hidden id="warning">此浏览器未开放本地保存。可以查看和勾选，关闭前请自行保留进度。</p>
+  <section class="sheet interactive" id="order" aria-labelledby="heading">
+    <div class="headrow"><h2 id="heading">当前安排</h2><a href="#stock">填现有材料 ↓</a></div>
+    <p id="objective"></p>
+    <div id="orders" aria-live="polite"></div>
+    <div class="actionline"><span id="forward"></span><a href="./" id="day">看逐日清单 →</a></div>
+    <div class="renown"><b id="rankline"></b><span id="forecast"></span></div>
+  </section>
+  <noscript><p class="notice">以下路线和日期可直接阅读。要按库存重算、勾选和保留进度，请启用 JavaScript。</p></noscript>
+  <aside class="reserve">
+    <strong>想提前补人？</strong>
+    <p id="fish">大刀第 5 章开始送微甜的烤点心（30G）。名声 5、支援 2，另留柯夏鲁雀鳝 2 条。西桥收白鳟时顺手留，急缺就去南边的柯夏鲁湖。</p>
+    <a id="earlylink" href="./#early">查看提前招募和转职 →</a>
+  </aside>
+  <section class="sheet" id="timing">
+    <div class="headrow"><h2>第 5、6 章 · 重要时间</h2><a href="#top">回到开头 ↑</a></div>
+    <p>红色标出限时剧情和比赛，日期可点进日程。过了时段就看下一项。共通任务可能在前两条线已结算，以这轮任务日志为准。</p>
+    <div class="two">
+      <article class="schedule">
+        <h3>第 5 章 <small>3/8 - 3/21</small></h3>
+        <div class="focus"><a href="./?date=03-13">3/13、15、20</a><div><b>爱娜特莉亚 · 占卜店</b>看日历的「古怪的占卜师」，在帝都市街北部、旅舍东北的占卜摊前找闪动的圆圈。看一次就行。3/8 若已能看到也可先做。<div class="dates"><a href="./?date=03-15">3/15</a><a href="./?date=03-20">3/20 最后检查</a></div></div></div>
+        <div><a href="./?date=03-11">3/11、18</a><div><b>周日刷新，优先吃饭</b><span id="mealTip">女王带奥琳琵娅、卡塔妮雅，菜单有余再补哪吒。</span>3/13 马兹祭、3/17 金乌的休息日，训练和用餐也有优惠。</div></div>
+        <div><a href="./?date=03-19">3/19 前后</a><div><b>把昼夜委托做完</b>「于夜晚出没的怪物」白天在露天市场接，晚上去市区深处打，次日白天回报。「想要更了解他」在斗技场前广场接，再去旅舍附近问话。</div></div>
+        <div class="focus"><a href="./?date=03-21">3/21 中午</a><div><b>进入预赛，建议 3/20 收尾</b>先确认索绯雅在队，出击能上 6 人。召回主战需要的军团兵。战备不够可以跨章交。</div></div>
+      </article>
+      <article class="schedule">
+        <h3>第 6 章 <small>3/22 - 4/20</small></h3>
+        <div><a href="./?date=03-22">3/22</a><div><b>招兵教学，先听特别赛消息</b>雷基亚镇学招兵。回帝都上层找波拿帕尔特，先听到御前比试的消息。3/29 是莱桑达生日，想送可用鬃毛饰品。</div></div>
+        <div class="focus"><a href="./?date=04-06">4/6 晚上</a><div><b>18:00 - 23:59 · 水晶宫门卫</b>建议 4/5 先回帝都。上层通往水晶宫的通道找门卫，看完比试接受贝特兰挑战。女王带两人，推荐波拿帕尔特、索绯雅。胜利得 500 名声。</div></div>
+        <div class="focus"><a href="./?date=04-10">4/10 中午</a><div><b>12:00 到斗技场柜台选「观战」</b>「预赛 雷云骑士团等」要在 18:00 前看。全体同伴枪术经验 +15、马术经验 +10，记得先招到想培养的人。</div></div>
+        <div><a href="./?date=04-11">4/11、16</a><div><b>生日礼物提前留次数</b>4/8 周日是波拿帕尔特生日。当天别先送奥琳琵娅，等 4/11 送特芙或烤点心。4/15 周日别先送卡塔妮雅，等 <a href="./?date=04-16">4/16</a> 送小粒特芙。支援达标可跳过。</div></div>
+        <div><a href="./?date=04-19">4/19 前后</a><div><b>4/20 主战前回城</b>检查下方任务链。4/17 有节日折扣，顺手补训练和用餐。下章要用沙虫肉，奇拉村本章先买 5 份。</div></div>
+      </article>
+    </div>
+    <div class="note"><strong>第三条路线 · 别等到第 7 章才交花</strong>
+      <p>「花瓣承载的心意」→「洞窟调查队的去向」→「原初的结晶」。在帝都市街接花的委托，亚曼村市场买亚曼菊 1 朵（50G）。回报后再接调查，去异教徒洞窟。回城报告再接最后一件，到死将之塚取魂之结晶，回报得修道会之杖。后两件第 6 章截止。</p>
+      <p>另查「报复恶徒」（内皮亚之森）和「幻之虫珍珠 2」（大粒虫珍珠 2 颗），都要在第 6 章结束前交。后者先确认「幻之虫珍珠」及「不祥的献祭集团」已完成。</p>
+      <p>想收齐支援对话，先看莉利安与莱桑达的 C、B，以及波拿帕尔特与莉利安的 C，再看女王与莉利安、莱桑达的 B。顺序影响前面几段能否观看。</p>
+    </div>
+  </section>
+  <section class="sheet" id="trails">
+    <div class="headrow"><h2>从帝都往哪走</h2><a href="#army">找招兵点 ↓</a></div>
+    <p>各线都是建议出门顺序，路上经过的岔路和普通空地已省略。位置名可以打开地图。需要交回前一件委托的，先回帝都再动身。</p>
+    <div class="routes">
+      <article>
+        <h3><span>西</span>白鳟、玉钢、铁弓的菱花</h3>
+        <p class="path"><a href="https://yuphastemple.com/zh-hans/map/alcineus-span/">阿尔西内乌斯大桥</a> → 西站方向 → <a href="https://yuphastemple.com/zh-hans/map/niraga-mine/">尼古利亚矿山</a> → <a href="https://yuphastemple.com/zh-hans/map/gaura-grassland/">戈拉草原带</a></p>
+        <p>第 5 章先在西桥放一队，白鳟占 50%。去西边矿山自己挖玉钢，穿过另一出口才会开南边通往草原的路。戈拉草原带的菱花、霉拉拉各占 30%。</p>
+        <p>只缺白鳟就近补西桥。已经往沙漠去，可顺路在<a href="https://yuphastemple.com/zh-hans/map/zorto-lake/">索鲁特湖</a>补（70%），不用专程跑一趟。</p>
+      </article>
+      <article>
+        <h3><span>东北</span>亚曼菊和调查队前置</h3>
+        <p class="path"><a href="https://yuphastemple.com/zh-hans/map/enceladus-bridge/">恩凯拉杜斯桥</a> → <a href="https://yuphastemple.com/zh-hans/map/napier-woods/">内皮亚之森</a> → <a href="https://yuphastemple.com/zh-hans/map/evermist-plain/">常雾平原</a> → <a href="https://yuphastemple.com/zh-hans/map/yaaman/">亚曼村</a></p>
+        <p>东桥先留拉冬泥鳅。森林是第 5 章教学采菱花的位置，顺做「报复恶徒」。走常雾平原的暗道找亚曼村，买花后回帝都交任务。</p>
+        <p>下一趟改走西北，经<a href="https://yuphastemple.com/zh-hans/map/xantha-stronghold/">赞塔关</a>（名声 2）往<a href="https://yuphastemple.com/zh-hans/map/heretics-cave/">异教徒洞窟</a>。去调查时派兵收玉钢。回报以后再接「原初的结晶」。</p>
+      </article>
+      <article>
+        <h3><span>东南</span>雷基亚镇招兵，提前备第 7 章</h3>
+        <p class="path"><a href="https://yuphastemple.com/zh-hans/map/kavala-stronghold/">卡瓦拉关</a> → <a href="https://yuphastemple.com/zh-hans/map/regia/theodora/">雷基亚镇</a> → <a href="https://yuphastemple.com/zh-hans/map/farewell-stone/">送行岩</a> → <a href="https://yuphastemple.com/zh-hans/map/peluza-cape/">佩鲁萨海岬</a></p>
+        <p>第 6 章跟招兵教学走。过卡瓦拉关只需名声 1。下完招募指令，去送行岩收太阳果（100%），海岬收肉鲣（40%）。无需先出海。日落堡垒的「不祥的献祭集团」也在这个方向。</p>
+        <p>若还在第 5 章且时间不够，把第二队留在<a href="https://yuphastemple.com/zh-hans/map/valeri-gorge/">瓦雷利峡谷</a>，先兼收霉拉拉和太阳果。</p>
+      </article>
+      <article>
+        <h3><span>南</span>魂之结晶、拉冬泥鳅、南海</h3>
+        <p class="path"><a href="https://yuphastemple.com/zh-hans/map/kothar-lake/">柯夏鲁湖</a> / <a href="https://yuphastemple.com/zh-hans/map/rubess-forest/">鲁贝斯之森</a> → 梅利亚斯 → <a href="https://yuphastemple.com/zh-hans/map/aguino/">阿奇纽村</a> → <a href="https://yuphastemple.com/zh-hans/map/ladon-lake/">拉冬湖</a></p>
+        <p>从帝都西南方向过阿格里斯关需名声 2。接到「原初的结晶」后优先走<a href="https://yuphastemple.com/zh-hans/map/fallen-generals-barrows/">死将之塚</a>，顺手留毒石。缺材料就去湖边，缺人就先在村庄招兵。</p>
+        <p>去南海从莱伊·欧港一带查海路。以后找哪吒的沙虫肉去奇拉村市场买，每章 5 份，原价每份 300G。招人用 3 份，连同「令人怀念的苦味」一共要 8 份。</p>
+      </article>
+    </div>
+  </section>
+  <section class="sheet" id="army">
+    <div class="headrow"><h2>新的军团兵去哪拿</h2><a href="#stock">查材料 ↓</a></div>
+    <div class="two">
+      <article class="armycard"><h3>第 5 章 · 找到现有两队</h3>
+        <ol>
+          <li>第 4 章的军团兵教学给<b>初出茅庐的猎兵团</b>。先查「整备 → 配属」，可能还挂在女王身上。</li>
+          <li>第 5 章按教学去内皮亚之森，得到<b>见习神官们</b>。若找不到，查「情报 → 派兵情报」。</li>
+          <li>到世界地图上的探索点或迷宫，选「探索派兵」。要同时派两队，可以临时解除配属。主战前从整备召回需要的队。</li>
+        </ol>
+      </article>
+      <article class="armycard"><h3>第 6 章起 · 增加队伍</h3>
+        <ol>
+          <li>3/22 跟教学去<b>雷基亚镇</b>。站在地图的城镇或村庄据点上选「士兵招募」。通常 4 个世界地图回合后获得 1 队，期间继续跑图。</li>
+          <li>名声 1–4 时随机抽 E 阶，可能重复。名声 5、7、9 起，依次加入 D、C、B 阶。名声 5 起可对招募中的据点用「激励演讲」。</li>
+          <li>想要支援队去亚曼村。想兼顾法术和回复可去欧连斯镇。奇拉村可以买肉，招兵请换有招募指令的据点。</li>
+        </ol>
+      </article>
+    </div>
+    <div class="note">
+      <strong>派出去以后，隔两三回合看一次「情报 → 派兵情报」</strong>
+      <p>E 阶通常一趟总共 8 件，相性好为 10 件。里面会混入其他材料，达到上限就停。探索点优先选回复或解毒队，迷宫优先用魔法攻击队。同阶看「获得量」旁的上升标记。换点时重新指定那支队即可收下已采材料。</p>
+      <p>名声 1–4 可同时派 2 队，5–6 派 3 队，7–8 派 4 队，9 起派 5 队。派兵名额和实际拥有的军团兵数量分开算。步行职业可以配属，骑乘、飞行和战车无法配属。</p>
+    </div>
+    <div class="recruit-picks">
+      <a href="https://yuphastemple.com/zh-hans/map/regia/theodora/"><b>雷基亚镇</b><span>教学首站 · 有雷基亚薰风团、见习神官们、魔道士学徒们</span></a>
+      <a href="https://yuphastemple.com/zh-hans/map/yaaman/theodora/"><b>亚曼村</b><span>常雾平原暗道 · 见习神官们、神职弟子们、魔道士学徒们</span></a>
+      <a href="https://yuphastemple.com/zh-hans/map/orens/"><b>欧连斯镇</b><span>东部 · 五个 E 阶候选里有两支支援队、两支魔法队</span></a>
+    </div>
+    <details id="towns"><summary>展开全部 29 处招兵点 · 点名字开地图</summary>
+      <p class="micro">按地点查候选。每次随机招到其中一队，无法指定。<a href="https://yuphastemple.com/zh-hans/?guide=recruit-soldiers-theodora">查各阶完整名单 ↗</a></p>
+      <div class="towns-list">
+        <a href="https://yuphastemple.com/zh-hans/map/regia/">雷基亚镇</a>
+        <a href="https://yuphastemple.com/zh-hans/map/yaaman/">亚曼村</a>
+        <a href="https://yuphastemple.com/zh-hans/map/aguino/">阿奇纽村</a>
+        <a href="https://yuphastemple.com/zh-hans/map/orens/">欧连斯镇</a>
+        <a href="https://yuphastemple.com/zh-hans/map/ribeira/">利贝拉村</a>
+        <a href="https://yuphastemple.com/zh-hans/map/zoste/">扎斯塔聚落</a>
+        <a href="https://yuphastemple.com/zh-hans/map/barsk-post-town/">巴斯克旅宿街</a>
+        <a href="https://yuphastemple.com/zh-hans/map/baina-oasis/">拜纳绿洲</a>
+        <a href="https://yuphastemple.com/zh-hans/map/benetnasch/">贝涅托那许村</a>
+        <a href="https://yuphastemple.com/zh-hans/map/mons/">城塞都市蒙思</a>
+        <a href="https://yuphastemple.com/zh-hans/map/daimon/">迪莫尼库村</a>
+        <a href="https://yuphastemple.com/zh-hans/map/fina/">菲那渔村</a>
+        <a href="https://yuphastemple.com/zh-hans/map/alecto/">海都阿雷库托</a>
+        <a href="https://yuphastemple.com/zh-hans/map/da-mina/">黑烟谷达·米纳</a>
+        <a href="https://yuphastemple.com/zh-hans/map/shama-port/">吉玛港</a>
+        <a href="https://yuphastemple.com/zh-hans/map/callianeira-port/">卡里亚涅拉港</a>
+        <a href="https://yuphastemple.com/zh-hans/map/raivo-port/">莱伊·欧港</a>
+        <a href="https://yuphastemple.com/zh-hans/map/kassite/">领都卡西托</a>
+        <a href="https://yuphastemple.com/zh-hans/map/mahon-castle-town/">马恩城郭</a>
+        <a href="https://yuphastemple.com/zh-hans/map/messalina-orchards/">梅西利纳大农园</a>
+        <a href="https://yuphastemple.com/zh-hans/map/niiza-port/">尼札港</a>
+        <a href="https://yuphastemple.com/zh-hans/map/osiris/">欧西利斯村</a>
+        <a href="https://yuphastemple.com/zh-hans/map/port-of-pandora/">帕恩朵拉港都</a>
+        <a href="https://yuphastemple.com/zh-hans/map/bombae/">彭巴艾隐秘之乡</a>
+        <a href="https://yuphastemple.com/zh-hans/map/twalinn/">托巴霖村</a>
+        <a href="https://yuphastemple.com/zh-hans/map/breston/">王都布雷斯顿</a>
+        <a href="https://yuphastemple.com/zh-hans/map/grand-aragon/">王都格兰·亚拉功</a>
+        <a href="https://yuphastemple.com/zh-hans/map/megaira/">王都美盖拉</a>
+        <a href="https://yuphastemple.com/zh-hans/map/whill/">威利村</a>
+      </div>
+    </details>
+  </section>
+  <section class="sheet" id="stock">
+    <div class="headrow"><h2>战备增强 · 14 项</h2><a href="#order" class="interactive">看派兵建议 ↑</a></div>
+    <p>第 5 至 11 章各增加两项，旧任务可以跨章交。回帝都鞑古席翁上层富裕区，和波拿帕尔特对话选「战备增强」。统一期限 10/24，建议离城前完成。每项 5,500G，共 77,000G 和 4,390 名声。兵种已解锁，按名声和钱的缺口安排即可。</p>
+    <p class="micro">百分比是该地点每次抽到目标材料的比例，不保证每趟数量。标「派兵」的迷宫指军团兵收获。填写当前持有数量，交完再勾选。已交与日程、十四人手册共用，网页不读取存档。</p>
+    <div id="bands" class="interactive">
+      <div id="filters" aria-label="筛选战备"><button data-tag="all" aria-pressed="true">全部</button><button data-tag="due" aria-pressed="false">可接未交</button><button data-tag="future" aria-pressed="false">提前备货</button></div>
+      <b id="delivered"></b>
+    </div>
+    <div id="materials">
+      <article class="mat" data-mat="a5">
+        <div class="matline"><span>第 5 章　3/8 起</span><b>名声 +100</b></div>
+        <h3>菱花 <em>×5</em></h3>
+        <div class="spot"><a href="https://yuphastemple.com/zh-hans/map/napier-woods/">内皮亚之森 ↗</a><span>探索 20%</span></div>
+        <div class="spot"><a href="https://yuphastemple.com/zh-hans/map/gaura-grassland/">戈拉草原带 ↗</a><span>探索 30%</span></div>
+        <p>教学先在帝都东北采。去西边矿山时从另一出口往南，草原也出霉拉拉。想招努佐才另留 18 朵换弓。</p>
+        <div class="amount interactive">
+          <label>现有 <input type="number" min="0" max="999" step="1" inputmode="numeric" placeholder="0" id="n-a5" aria-label="菱花现有数量"></label>
+          <b id="diff-a5"></b>
+          <label><input type="checkbox" data-shared="a5" aria-label="菱花已交">已交</label>
+        </div>
+      </article>
+      <article class="mat" data-mat="b5">
+        <div class="matline"><span>第 5 章　3/8 起</span><b>名声 +300</b></div>
+        <h3>白鳟 <em>×20</em></h3>
+        <div class="spot"><a href="https://yuphastemple.com/zh-hans/map/alcineus-span/">阿尔西内乌斯大桥 ↗</a><span>探索 50%</span></div>
+        <div class="spot"><a href="https://yuphastemple.com/zh-hans/map/kothar-lake/">柯夏鲁湖 ↗</a><span>探索 30%</span></div>
+        <p>出帝都向西，第一个鱼点就能派。南边柯夏鲁湖的雀鳝占 20%，缺两种鱼时换那里。</p>
+        <div class="amount interactive">
+          <label>现有 <input type="number" min="0" max="999" step="1" inputmode="numeric" placeholder="0" id="n-b5" aria-label="白鳟现有数量"></label>
+          <b id="diff-b5"></b>
+          <label><input type="checkbox" data-shared="b5" aria-label="白鳟已交">已交</label>
+        </div>
+      </article>
+      <article class="mat" data-mat="a6">
+        <div class="matline"><span>第 6 章　3/22 起</span><b>名声 +320</b></div>
+        <h3>玉钢 <em>×20</em></h3>
+        <div class="spot"><a href="https://yuphastemple.com/zh-hans/map/heretics-cave/">异教徒洞窟 ↗</a><span>派兵 35%</span></div>
+        <div class="spot"><a href="https://yuphastemple.com/zh-hans/map/niraga-mine/">尼古利亚矿山 ↗</a><span>派兵 20%</span></div>
+        <p>西北过赞塔关去异教徒洞窟，可顺做调查队支线。西边矿山自己采为 29%。交 20 后另留 10 强化弓。</p>
+        <div class="amount interactive">
+          <label>现有 <input type="number" min="0" max="999" step="1" inputmode="numeric" placeholder="0" id="n-a6" aria-label="玉钢现有数量"></label>
+          <b id="diff-a6"></b>
+          <label><input type="checkbox" data-shared="a6" aria-label="玉钢已交">已交</label>
+        </div>
+      </article>
+      <article class="mat" data-mat="b6">
+        <div class="matline"><span>第 6 章　3/22 起</span><b>名声 +320</b></div>
+        <h3>霉拉拉 <em>×10</em></h3>
+        <div class="spot"><a href="https://yuphastemple.com/zh-hans/map/gaura-grassland/">戈拉草原带 ↗</a><span>探索 30%</span></div>
+        <div class="spot"><a href="https://yuphastemple.com/zh-hans/map/valeri-gorge/">瓦雷利峡谷 ↗</a><span>探索 20%</span></div>
+        <p>要菱花就去帝都西边。菱花够了，去城南偏东的瓦雷利峡谷，顺带采太阳果（35%）。</p>
+        <div class="amount interactive">
+          <label>现有 <input type="number" min="0" max="999" step="1" inputmode="numeric" placeholder="0" id="n-b6" aria-label="霉拉拉现有数量"></label>
+          <b id="diff-b6"></b>
+          <label><input type="checkbox" data-shared="b6" aria-label="霉拉拉已交">已交</label>
+        </div>
+      </article>
+      <article class="mat" data-mat="a7">
+        <div class="matline"><span>第 7 章　4/21 起</span><b>名声 +320</b></div>
+        <h3>太阳果 <em>×30</em></h3>
+        <div class="spot"><a href="https://yuphastemple.com/zh-hans/map/farewell-stone/">送行岩 ↗</a><span>探索 100%</span></div>
+        <div class="spot"><a href="https://yuphastemple.com/zh-hans/map/valeri-gorge/">瓦雷利峡谷 ↗</a><span>探索 35%</span></div>
+        <p>雷基亚镇招兵后向东南走。没打算出远门就用帝都南边的峡谷，和霉拉拉一起收。</p>
+        <div class="amount interactive">
+          <label>现有 <input type="number" min="0" max="999" step="1" inputmode="numeric" placeholder="0" id="n-a7" aria-label="太阳果现有数量"></label>
+          <b id="diff-a7"></b>
+          <label><input type="checkbox" data-shared="a7" aria-label="太阳果已交">已交</label>
+        </div>
+      </article>
+      <article class="mat" data-mat="b7">
+        <div class="matline"><span>第 7 章　4/21 起</span><b>名声 +320</b></div>
+        <h3>肉鲣 <em>×30</em></h3>
+        <div class="spot"><a href="https://yuphastemple.com/zh-hans/map/peluza-cape/">佩鲁萨海岬 ↗</a><span>探索 40%</span></div>
+        <div class="spot"><a href="https://yuphastemple.com/zh-hans/map/edne-whirlpools/">恩迪小漩涡 ↗</a><span>探索 35%</span></div>
+        <p>送行岩继续往东南，到海岬就能收。已出海可改去达那海的小漩涡，硬鱼占 20%。远海静寂之海有 90% 肉鲣。</p>
+        <div class="amount interactive">
+          <label>现有 <input type="number" min="0" max="999" step="1" inputmode="numeric" placeholder="0" id="n-b7" aria-label="肉鲣现有数量"></label>
+          <b id="diff-b7"></b>
+          <label><input type="checkbox" data-shared="b7" aria-label="肉鲣已交">已交</label>
+        </div>
+      </article>
+      <article class="mat" data-mat="a8">
+        <div class="matline"><span>第 8 章　6/1 起</span><b>名声 +320</b></div>
+        <h3>硬鱼 <em>×10</em></h3>
+        <div class="spot"><a href="https://yuphastemple.com/zh-hans/map/socie-bay/">索西艾湾 ↗</a><span>探索 25%</span></div>
+        <div class="spot"><a href="https://yuphastemple.com/zh-hans/map/pasha-bay/">庞加湾 ↗</a><span>探索 30%</span></div>
+        <p>南下从莱伊·欧港一带出海，白鳟也占 40%。若已在北边里尔海，庞加湾还出第 11 章的里尔鱼（25%）。</p>
+        <div class="amount interactive">
+          <label>现有 <input type="number" min="0" max="999" step="1" inputmode="numeric" placeholder="0" id="n-a8" aria-label="硬鱼现有数量"></label>
+          <b id="diff-a8"></b>
+          <label><input type="checkbox" data-shared="a8" aria-label="硬鱼已交">已交</label>
+        </div>
+      </article>
+      <article class="mat" data-mat="b8">
+        <div class="matline"><span>第 8 章　6/1 起</span><b>名声 +320</b></div>
+        <h3>拉冬泥鳅 <em>×35</em></h3>
+        <div class="spot"><a href="https://yuphastemple.com/zh-hans/map/ladon-lake/">拉冬湖 ↗</a><span>探索 75%</span></div>
+        <div class="spot"><a href="https://yuphastemple.com/zh-hans/map/enceladus-bridge/">恩凯拉杜斯桥 ↗</a><span>探索 40%</span></div>
+        <p>帝都右边的桥随时可顺手收。往西南去阿奇纽村时，再南下拉冬湖补齐。拉冬狗鱼是另一种鱼。</p>
+        <div class="amount interactive">
+          <label>现有 <input type="number" min="0" max="999" step="1" inputmode="numeric" placeholder="0" id="n-b8" aria-label="拉冬泥鳅现有数量"></label>
+          <b id="diff-b8"></b>
+          <label><input type="checkbox" data-shared="b8" aria-label="拉冬泥鳅已交">已交</label>
+        </div>
+      </article>
+      <article class="mat" data-mat="a9">
+        <div class="matline"><span>第 9 章　7/1 起</span><b>名声 +320</b></div>
+        <h3>洛卡 <em>×35</em></h3>
+        <div class="spot"><a href="https://yuphastemple.com/zh-hans/map/velatori-valley/">贝拉托利之谷 ↗</a><span>探索 80%</span></div>
+        <div class="spot"><a href="https://yuphastemple.com/zh-hans/map/bernard-pass/">伯纳德岭 ↗</a><span>探索 40%</span></div>
+        <p>名声 4 后走通往塔雷亚的关口。西北山谷主收洛卡。去伯纳德岭同时可收太阳果（30%）。</p>
+        <div class="amount interactive">
+          <label>现有 <input type="number" min="0" max="999" step="1" inputmode="numeric" placeholder="0" id="n-a9" aria-label="洛卡现有数量"></label>
+          <b id="diff-a9"></b>
+          <label><input type="checkbox" data-shared="a9" aria-label="洛卡已交">已交</label>
+        </div>
+      </article>
+      <article class="mat" data-mat="b9">
+        <div class="matline"><span>第 9 章　7/1 起</span><b>名声 +350</b></div>
+        <h3>柯夏鲁雀鳝 <em>×10</em></h3>
+        <div class="spot"><a href="https://yuphastemple.com/zh-hans/map/zeet-lake/">佐托湖 ↗</a><span>探索 30%</span></div>
+        <div class="spot"><a href="https://yuphastemple.com/zh-hans/map/kothar-lake/">柯夏鲁湖 ↗</a><span>探索 20%</span></div>
+        <p>先清点前几章西桥和城南的存货。缺口大再往西北去佐托湖，白鳟占 60%。留给战备的 10 条别换掉。</p>
+        <div class="amount interactive">
+          <label>现有 <input type="number" min="0" max="999" step="1" inputmode="numeric" placeholder="0" id="n-b9" aria-label="柯夏鲁雀鳝现有数量"></label>
+          <b id="diff-b9"></b>
+          <label><input type="checkbox" data-shared="b9" aria-label="柯夏鲁雀鳝已交">已交</label>
+        </div>
+      </article>
+      <article class="mat" data-mat="a10">
+        <div class="matline"><span>第 10 章　8/25 起</span><b>名声 +350</b></div>
+        <h3>沙漠黍 <em>×35</em></h3>
+        <div class="spot"><a href="https://yuphastemple.com/zh-hans/map/scorched-grass-dunes/">焚草沙丘 ↗</a><span>探索 95%</span></div>
+        <div class="spot"><a href="https://yuphastemple.com/zh-hans/map/smiling-stone/">笑面岩 ↗</a><span>探索 60%</span></div>
+        <p>往西去兰巴斯沙漠。经过扎斯塔聚落、索鲁特湖方向，先看笑面岩。更深入沙漠再去焚草沙丘。</p>
+        <div class="amount interactive">
+          <label>现有 <input type="number" min="0" max="999" step="1" inputmode="numeric" placeholder="0" id="n-a10" aria-label="沙漠黍现有数量"></label>
+          <b id="diff-a10"></b>
+          <label><input type="checkbox" data-shared="a10" aria-label="沙漠黍已交">已交</label>
+        </div>
+      </article>
+      <article class="mat" data-mat="b10">
+        <div class="matline"><span>第 10 章　8/25 起</span><b>名声 +350</b></div>
+        <h3>毒石 <em>×35</em></h3>
+        <div class="spot"><a href="https://yuphastemple.com/zh-hans/map/rubess-forest/">鲁贝斯之森 ↗</a><span>派兵 99%</span></div>
+        <div class="spot"><a href="https://yuphastemple.com/zh-hans/map/fallen-generals-barrows/">死将之塚 ↗</a><span>探索 90%</span></div>
+        <p>森林在帝都西南，99% 指迷宫派兵。追「原初的结晶」时可在梅利亚斯的死将之塚顺手采。</p>
+        <div class="amount interactive">
+          <label>现有 <input type="number" min="0" max="999" step="1" inputmode="numeric" placeholder="0" id="n-b10" aria-label="毒石现有数量"></label>
+          <b id="diff-b10"></b>
+          <label><input type="checkbox" data-shared="b10" aria-label="毒石已交">已交</label>
+        </div>
+      </article>
+      <article class="mat" data-mat="a11">
+        <div class="matline"><span>第 11 章　9/17 起</span><b>名声 +350</b></div>
+        <h3>里尔鱼 <em>×35</em></h3>
+        <div class="spot"><a href="https://yuphastemple.com/zh-hans/map/pandora-shoal/">帕恩朵拉鱼巢 ↗</a><span>探索 50%</span></div>
+        <div class="spot"><a href="https://yuphastemple.com/zh-hans/map/pasha-bay/">庞加湾 ↗</a><span>探索 25%</span></div>
+        <p>从北边的帕恩朵拉港都出海。在庞加湾收硬鱼时先留里尔鱼。第 10 章若想借船给人，先办海上采集。</p>
+        <div class="amount interactive">
+          <label>现有 <input type="number" min="0" max="999" step="1" inputmode="numeric" placeholder="0" id="n-a11" aria-label="里尔鱼现有数量"></label>
+          <b id="diff-a11"></b>
+          <label><input type="checkbox" data-shared="a11" aria-label="里尔鱼已交">已交</label>
+        </div>
+      </article>
+      <article class="mat" data-mat="b11">
+        <div class="matline"><span>第 11 章　9/17 起</span><b>名声 +350</b></div>
+        <h3>海星石 <em>×35</em></h3>
+        <div class="spot"><a href="https://yuphastemple.com/zh-hans/map/nowahs-cave/">挪亚洞窟 ↗</a><span>派兵 70%</span></div>
+        <div class="spot"><a href="https://yuphastemple.com/zh-hans/map/montastraea-sea/">星珊瑚之海 ↗</a><span>探索 95%</span></div>
+        <p>帝都东南的挪亚洞窟派兵有 70%，自己挖为 30%。在里尔海可就近转星珊瑚之海，没船就走陆路。</p>
+        <div class="amount interactive">
+          <label>现有 <input type="number" min="0" max="999" step="1" inputmode="numeric" placeholder="0" id="n-b11" aria-label="海星石现有数量"></label>
+          <b id="diff-b11"></b>
+          <label><input type="checkbox" data-shared="b11" aria-label="海星石已交">已交</label>
+        </div>
+      </article>
+    </div>
+    <div id="none" hidden>这一组没有待办。选「全部」可查看其余材料。</div>
+  </section>
+  <section class="sheet" id="clothes">
+    <div class="headrow"><h2>扩充票 · 四套服装怎么领</h2><a href="./guide.html#dlc">查强化与装备 ↗</a></div>
+    <div class="note">
+      <strong>确认第二弹已下载 → 自由行动进入鞑古席翁 → 整备 → 更改外观</strong>
+      <p>女王线第 4 章开始有自由行动。第一部各线进帝都自动获得四款各一件。第 5 章已在城内就先查更改外观，刚装好扩充票可在下一次自由行动进城时复查。公告板任务给试作品 11 号，衣服不需要接委托。</p>
+      <p>四件都不加重量。上一条路线的通关数影响救世篇领取数量，当前第一部还是每款一件。若缺少更改外观，请检查游戏是否已更新到 1.2.0 或更高，并确认本体对应的第二弹已下载。</p>
+    </div>
+    <div class="outfits">
+      <label><input type="checkbox" data-shared="shirt1"><span><b>剑斗王服装</b>力量 +1　给莉利安</span></label>
+      <label><input type="checkbox" data-shared="shirt2"><span><b>阿加尔塔制服</b>魔力 +1　给波拿帕尔特</span></label>
+      <label><input type="checkbox" data-shared="shirt3"><span><b>太阳神祭礼服</b>技巧 +1　给托比亚斯</span></label>
+      <label><input type="checkbox" data-shared="shirt4"><span><b>哈尔·哈里礼服</b>速度 +1　给莱桑达</span></label>
+    </div>
+  </section>
+  <details class="sheet refs" id="refs">
+    <summary>资料来源与记录说明</summary>
+    <p>路线顺序、建议返城日期和队员分配是规划建议。活动与支线先看游戏里的日历、任务记录和剩余回合。村镇、关隘和迷宫要按本线实际开通情况走。地区名和物品名用简体中文。地图链接指向非官方资料站，各地点可核对探索、派兵和路线差异。</p>
+    <p>切换本页章节可试排，点「看逐日清单」才会跳到相应进度。库存和名声差额只留在当前浏览器。填写名声差额后，交任务请按游戏更新差额。勾选「已交」不扣手填库存，不改游戏。手册里的重置会一并清空本页本地记录。</p>
+    <div class="refslinks">
+      <a href="https://www.nintendo.com/tw/games/switch2/aacsa/products/dlc.html">任天堂 · 领取条件</a>
+      <a href="https://www.nintendo.com/tw/topics/article/7E8okexVWbF01mUqUi3o8D">任天堂 · 更改外观</a>
+      <a href="https://gamewith.jp/fefw/579507">战备期限与报酬</a>
+      <a href="https://gamewith.jp/fefw/577391">军团兵解锁</a>
+      <a href="https://chucco.com/fefw-fate-clash/">第 5 章派兵教学</a>
+      <a href="https://chucco.com/fefw-treasure-hunting-incident/">第 6 章招兵教学</a>
+      <a href="https://annasnotebook.net/mechanics/battalions/">派兵上限与相性</a>
+      <a href="https://annasnotebook.net/mechanics/renown/">名声与通关门槛</a>
+      <a href="https://gamewith.jp/fefw/579266">隐藏事件条件</a>
+      <a href="https://annasnotebook.net/mechanics/free-time/">周次、折扣与占卜</a>
+      <a href="https://annasnotebook.net/route/missables/">支援对话顺序</a>
+      <a href="https://annasnotebook.net/bonds/gifts/">生日与礼物</a>
+      <a href="https://yuphastemple.com/zh-hans/quests/missables/?quest=arena-qualifier-thundercloud-knights-theodora">4/10 观战</a>
+      <a href="https://yuphastemple.com/zh-hans/quests/theodora/">本线支线和前提</a>
+      <a href="https://yuphastemple.com/zh-hans/quests/theodora/missables/">易漏任务</a>
+      <a href="https://yuphastemple.com/zh-hans/map/theodora/">本线地图</a>
+      <a href="https://annasnotebook.net/map/">地图与通路</a>
+    </div>
+  </details>
+  <footer><span>非官方攻略　·　2026.12.29</span><a href="./guide.html#hire">十四人手册</a><a href="#top">回到顶部 ↑</a></footer>
+</main>
+</body>
+</html>

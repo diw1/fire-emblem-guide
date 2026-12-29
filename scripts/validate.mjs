@@ -3,12 +3,13 @@ import {fileURLToPath} from 'node:url';
 import path from 'node:path';
 import assert from 'node:assert/strict';
 import {chapters,dates,stamp,parseDate,chapterAt,weekday,week,people,orders,events,
-  milestones,candidates,dueEvents} from '../dist/theodora/route.mjs';
+  milestones,candidates,dueEvents,period,teamModes,teamFor,teamMilestones} from '../dist/theodora/route.mjs';
 
+import {materials,adviceFor,dispatchLimit,recruitRank,xpAt,deadlineTasks} from '../dist/theodora/field.mjs';
 const root = fileURLToPath(new URL('../dist/', import.meta.url));
 const dir='theodora/';
 const files=['.nojekyll','icon.svg','index.html','styles.css','theodora'];
-const queen=['Theodora-14.pdf','app.mjs','guide.html','index.html','insignia.svg','plan.css','route.mjs'];
+const queen=['Theodora-field.pdf','supply.html','supply.mjs','supply.css','field.mjs','Theodora-14.pdf','app.mjs','guide.html','index.html','insignia.svg','plan.css','route.mjs'];
 assert.deepEqual((await readdir(root)).sort(),files.sort(),'Unexpected publishing artifact');
 assert.deepEqual((await readdir(path.join(root,dir))).sort(),queen.sort(),'Check contents of the queen guide');
 const assets=new Set([...files,...queen.map(f=>dir+f)]);
@@ -100,7 +101,57 @@ assert(dueEvents(908,{},{}).some(e=>e.key==='leda'));
 assert(!dueEvents(909,{},{}).some(e=>e.key==='leda'));
 assert(!dueEvents(928,{},{}).some(e=>e.key==='returned'));
 assert(dueEvents(928,{},{boat:true}).some(e=>e.key==='returned'));
+assert.equal(week(321),week(322));
+assert.notEqual(period(321),period(322));
+assert.equal(period(322),period(323));
+assert.equal(dueEvents(410,{},{}).at(0).key,'stands');
+assert(!dueEvents(411,{},{}).some(e=>e.key==='stands'));
+assert.deepEqual(events.filter(e=>e.key==='fortune').map(e=>e.start),[308,313,315,320]);
+for(const mode of teamModes){
+  const t=teamFor(mode),ids=t.members.map(p=>p.id);
+  assert.equal(new Set(ids).size,14);
+  assert.equal(new Set(t.contacts).size,9);
+  assert(t.contacts.every(id=>ids.includes(id)));
+  for(const order of Object.values(orders)){
+    const mapped=order.map(t.swap);
+    assert(mapped.every(id=>ids.includes(id)) && new Set(mapped).size===order.length);
+  }
+  assert.deepEqual(teamMilestones(t).map(m=>m[0]),milestones.map(m=>m[0]));
+  assert(plan.html.includes('value="'+mode+'"'));
+}
+const early=teamFor('early').members;
+assert(!candidates(308,{},2,{},early).some(p=>[9,14].includes(p.id)));
+assert(candidates(308,{g15:true},5,{15:2},early).some(p=>p.id===15 && p.contacted && p.canFame && p.canBond));
+assert(candidates(308,{g16:true},7,{16:3},early).some(p=>p.id===16 && p.contacted && p.canFame && p.canBond));
+assert(!candidates(630,{},10).some(p=>p.id===9));
+assert(candidates(701,{},6).some(p=>p.id===9));
+const field=docs.get(dir+'supply.html');
+for(const id of ['stock','timing','trails','army','towns','clothes'])assert(field.ids.includes(id));
+const towns=field.html.split('class="towns-list">')[1].split('</div>')[0];
+assert.equal(new Set([...towns.matchAll(/href="([^"]+)"/g)].map(m=>m[1])).size,29);
+assert.deepEqual([1,2,4,5,6,7,8,9,12].map(dispatchLimit),[2,2,2,3,3,4,4,5,5]);
+assert.deepEqual([2,5,7,9].map(recruitRank),['E','D','C','B']);
+assert.deepEqual([1,2,3,9].map(xpAt),[0,800,1800,7800]);
+assert.deepEqual([5,6].map(c=>deadlineTasks.filter(k=>k[3]===c).length),[2,4]);
+assert.equal(new Set(materials.map(m=>m.key)).size,14);
+assert.equal(materials.reduce((s,m)=>s+m.renown,0),4390);
+assert.equal(materials.length*5500,77000);
+for(const m of materials){
+  const card=field.html.split('data-mat="'+m.key+'">')[1]?.split('</article>')[0];
+  assert(card,'Missing material '+m.name);
+  for(const needle of ['id="n-'+m.key+'"','data-shared="'+m.key+'"',m.name,'×'+m.qty,
+    '名声 +'+m.renown,m.first,m.other,m.mode1+' '+m.rate1+'%',m.mode2+' '+m.rate2+'%',
+    '/map/'+m.loc1+'/','/map/'+m.loc2+'/',m.tip])assert(card.includes(needle),m.name+' card mismatch '+needle);
+  assert.equal(chapterAt(m.start).id,m.ch);
+}
+assert.deepEqual(adviceFor(5,{},{},2).send.map(m=>m.key),['b5','a5']);
+assert.deepEqual(adviceFor(5,{a5:true},{},2).send.map(m=>m.key),['b5','b6']);
+assert.deepEqual(adviceFor(5,{a5:true},{b5:20},2).ready.map(m=>m.key),['b5']);
+assert.deepEqual(adviceFor(5,{a5:true},{b5:12},2).current.map(m=>m.missing),[8]);
+assert.equal(adviceFor(12,Object.fromEntries(materials.map(m=>[m.key,true])),{},12).send.length,0);
+const companion=await readFile(path.join(root,dir,'Theodora-field.pdf'));
+assert(companion.subarray(0,5).toString()==='%PDF-' && companion.length>100000);
 const pdf=await readFile(path.join(root,dir,'Theodora-14.pdf'));
 assert(pdf.subarray(0,5).toString()==='%PDF-' && pdf.length>200000);
 assert((await load(dir+'plan.css')).includes('url(./insignia.svg)'));
-console.log('PASS',docs.size,'pages,',checked,'links/assets,',dates.length,'time selections, 14 characters, 9 deployments, PDF, event & support rules.');
+console.log('PASS',docs.size,'pages,',checked,'links/assets,',dates.length,'time selections, 4 lineups of 14, 14 supplies, 29 towns, 2 PDFs, event & support rules.');

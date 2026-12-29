@@ -1,0 +1,148 @@
+:root{scroll-padding-top:86px}
+body>header{position:sticky;top:0;z-index:5}
+.hero{margin-top:20px}
+.banner{padding-block:25px}
+h1{font-size:34px;letter-spacing:.05em}
+.selects{grid-template-columns:1fr 1fr 1.1fr}
+input[type=number]{display:block;width:100%;padding:8px 10px;font:inherit;font-size:16px;border:1px solid #bfcfcb;border-radius:7px;color:var(--ink);background:white;appearance:textfield}
+input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+input[type=number]::placeholder{color:#697c80;font-weight:400}
+.selects input{height:44px;margin-top:6px}
+h2{font-size:22px}h3{font-size:17px}
+.sheet{padding:24px 27px;margin-top:18px}
+.headrow{align-items:baseline}
+.headrow a{flex-shrink:0}
+#objective,.sheet>p{font-size:15px;line-height:1.75;margin-top:8px}
+#orders,.two,.routes,#materials,.recruit-picks,.outfits,.towns-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;margin-top:16px}
+#orders{margin-top:14px}
+#orders>.readyline,#orders>.orderhelp{grid-column:1/-1;font-size:14px;color:var(--mute)}
+#orders>.readyline{padding:10px 15px;background:#edf6f0;border:1px solid #c0d6cf;border-radius:8px;color:var(--jade)}
+.dispatch{display:flex;gap:14px;align-items:center;padding:16px 18px;border:1px solid #bdd7ce;border-radius:9px;background:linear-gradient(125deg,#f2f8f4,#f4f8f6);color:var(--ink);text-decoration:none}
+.dispatch:hover,.recruit-picks a:hover{border-color:#368171;color:#0c5c52;text-decoration:none}
+.dispatch i{font:italic 28px Georgia,serif;color:#947044}
+.dispatch em{font:20px Georgia;margin-left:auto;color:var(--jade)}
+.dispatch b,.dispatch span,.dispatch small,.renown span,.schedule b,.recruit-picks span,.outfits b{display:block}
+.dispatch small{font-size:14px;color:var(--jade);font-weight:650}
+.dispatch b{font-size:20px}
+.dispatch span,.orderhelp,.recruit-picks span{font-size:14px;color:var(--mute)}
+.actionline,.renown,#bands,.matline,.spot,.amount,.amount label,.outfits label{display:flex;align-items:center;gap:10px}
+.actionline{justify-content:space-between;margin-top:14px}
+.actionline span{font-size:15px}
+.actionline a{white-space:nowrap;font-weight:600;font-size:15px;background:var(--jade);color:white;text-decoration:none;border-radius:7px;padding:9px 13px}
+.renown{align-items:baseline;flex-wrap:wrap;gap:3px 15px;margin-top:17px;border-top:1px solid var(--line);padding-top:13px;font-size:14px;line-height:1.65}
+.renown b,.matline b{color:var(--copper)}.renown span{color:var(--mute)}
+.schedule,.armycard,.routes article,.mat{border:1px solid var(--line);border-radius:10px;overflow:hidden;min-width:0}
+.schedule,.armycard{padding:0 18px 8px}
+.schedule h3,.armycard h3{background:var(--sky);color:#fff;margin:0 -18px;padding:13px 17px}
+.schedule h3 small{float:right;font-size:14px;color:var(--gold);font-weight:500}
+.schedule>div{display:grid;grid-template-columns:104px 1fr;align-items:baseline;border-bottom:1px solid var(--line);font-size:14px;line-height:1.7;padding:14px 0;gap:9px;color:#445f69}
+.schedule>div:last-child{border:0}
+.schedule>div>a{font-weight:700;line-height:1.55}
+.schedule b{color:var(--ink);font-size:16px;margin-bottom:3px}
+.schedule .focus b,.schedule .focus>a{color:#9f371e}
+.dates{display:flex;flex-wrap:wrap;gap:10px 15px;margin-top:7px}
+.note{background:#fff7e9;border:1px solid #ecdec2;border-radius:8px;color:#5a452b;padding:15px 18px;margin-top:15px}
+.note strong{font-size:16px;color:#88461d}
+.note p,.routes p,.armycard li,.mat p{font-size:15px;line-height:1.78;margin-top:8px}
+.routes article{padding:18px 19px}
+.routes h3{display:flex;align-items:center;gap:10px}
+.routes h3 span{font-size:15px;flex-shrink:0;min-width:40px;padding:6px;background:var(--deep);color:var(--gold);border-radius:6px;text-align:center}
+.routes p,.armycard li{color:#415b64}
+.routes .path{font-weight:600;color:var(--jade);margin:11px 0}
+.armycard ol{padding:5px 0 8px 23px}
+.armycard li{padding-left:4px}
+.armycard li::marker{font-weight:700;color:var(--jade)}
+.recruit-picks{grid-template-columns:repeat(3,minmax(0,1fr))}
+.recruit-picks a{padding:14px 16px;background:#f2f7f6;border:1px solid #dbe6e1;text-decoration:none;border-radius:8px}
+.recruit-picks span{margin-top:5px}
+#towns{margin-top:16px}
+summary{font-weight:650;cursor:pointer}
+#towns p{margin-top:7px}
+.towns-list{grid-template-columns:repeat(5,1fr);font-size:14px;gap:7px}
+.towns-list a{padding:6px 10px;border:1px solid var(--line);border-radius:6px;text-decoration:none}
+.sheet>p.micro{font-size:14px}
+#bands,.matline,.spot,.amount{justify-content:space-between}
+#bands{margin-top:17px;gap:12px;flex-wrap:wrap}
+#filters{display:flex;gap:6px;flex-wrap:wrap}
+#filters button{font-size:14px;padding:8px 13px}
+#filters button[aria-pressed=true]{background:var(--jade);color:white;border-color:var(--jade)}
+#delivered{font-size:15px;color:var(--jade)}
+.mat{display:flex;flex-direction:column;padding:16px 18px 14px;scroll-margin-top:6px}
+.matline{font-size:14px;color:var(--mute)}
+.mat.current{border-color:#75a196;box-shadow:inset 0 3px 0 var(--jade)}
+.mat:target{outline:2px solid #b3672d;outline-offset:2px}
+.mat h3{font-size:21px;margin:8px 0}
+.mat h3 em{font-size:18px;font-style:normal;color:var(--jade)}
+.spot{font-size:15px;padding:3px 0}
+.spot span{font-size:14px;font-weight:600;color:#416468}
+.mat p{flex:1;color:#4d6771;margin:7px 0 13px;font-size:14px}
+.amount{font-size:14px;border-top:1px solid var(--line);padding-top:11px}
+.amount label{gap:6px;white-space:nowrap}
+.amount input[type=number]{width:70px;padding:6px 8px;height:40px}
+.amount input:disabled{background:#e9eeeb;color:var(--mute)}
+.amount b{color:#934426;font-size:15px}
+.amount label:last-child{cursor:pointer;padding:5px 2px}
+input[type=checkbox]{width:21px;height:21px;margin:0;accent-color:var(--jade)}
+.checked{background:#f0f7f3}
+.checked .amount b,.enough .amount b{color:var(--jade)}
+#none{padding:15px;text-align:center;background:var(--faint)}
+.outfits{grid-template-columns:repeat(4,minmax(0,1fr))}
+.outfits label{padding:14px;border:1px solid var(--line);border-radius:7px;font-size:14px;cursor:pointer}
+.outfits input{flex-shrink:0}
+.outfits b{margin-bottom:2px;font-size:16px}
+@media(max-width:970px){
+  .schedule>div{display:block}.schedule b{margin:3px 0}
+  .outfits{grid-template-columns:1fr 1fr}
+  .towns-list{grid-template-columns:repeat(4,1fr)}
+}
+@media(max-width:766px){
+  .wrap{width:calc(100% - 24px)}
+  .sheet{padding:17px 15px;margin-top:13px}
+  h2{font-size:19px}.headrow a{font-size:13px}
+  .two,.routes,#materials,.recruit-picks,#orders{grid-template-columns:1fr}
+  .towns-list{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .schedule>div{display:grid;grid-template-columns:99px 1fr}
+  .schedule .focus{border-left:0}
+  .schedule b{margin-top:0}
+  .dispatch{padding:12px 14px}.dispatch b{font-size:17px}
+  .dispatch i{font-size:22px}.dispatch small{font-size:13px}
+  .actionline{align-items:flex-start;flex-direction:column}
+  .actionline a{font-size:14px}
+  .routes article{padding:14px}
+  .note p,.routes p,.armycard li,.mat p,.sheet>p,#objective,.actionline span{font-size:14px;line-height:1.72}
+}
+@media(max-width:640px){
+  .hero{margin-top:12px}.banner{padding:15px 17px}
+  .selection{padding:12px}
+  .selection .selects{gap:7px;grid-template-columns:1fr 1fr 1fr}
+  .selection .selects select,.selects input{height:41px;min-width:0;margin-top:4px;padding-left:5px;padding-right:1px;font-size:16px}
+  .selection label{min-width:0}
+  .selection input::placeholder{font-size:14px}
+  h1{font-size:29px}
+  .outfits{grid-template-columns:1fr}.outfits label{padding:11px 14px}
+  .schedule>div{display:block;padding:12px 0}
+  .schedule b{margin-top:4px}
+  .towns-list{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .two,.routes,#materials,.recruit-picks,#orders{gap:10px}
+  .mat,.note{padding:14px}
+  .mat h3{font-size:19px}
+}
+@media(max-width:380px){
+  .wrap{width:calc(100% - 16px)}
+  .sheet{padding:14px 12px}
+  .amount input[type=number]{width:52px}
+  #filters button{font-size:13px;padding:8px 9px}
+  h2{font-size:18px}
+  .header h2{font-size:16px}
+  .matline,.spot span,.amount,.mat p{font-size:13px}
+  .selection .selects select{font-size:15px}
+}
+@media print{
+  header,#order,.hero,.interactive,.outfits input,#towns,.refs,.headrow a{display:none!important}
+  .schedule>div,.routes article,.mat,.note,.armycard{break-inside:avoid}
+  #stock,#army,#trails{break-before:page}
+  #materials [hidden]{display:flex!important}
+}
+
+.reserve{background:#faf6e9;padding:15px 22px;border-radius:13px;border:1px solid #e7dcbf;line-height:1.75;font-size:14px;margin:16px 0}
+.reserve strong{color:#775322}.reserve a{font-weight:700;color:#146761}.reserve p{margin:4px 0}

@@ -1,0 +1,72 @@
+import {chapters, supplies} from './route.mjs';
+
+// Rates are shares of item rolls, not a number of items per expedition.
+// Dungeon deployments and player-controlled mining have different tables.
+const sites = [
+  ['a5',100,'内皮亚之森','napier-woods',20,'戈拉草原带','gaura-grassland',30,
+    '教学先在帝都东北采。去西边矿山时从另一出口往南，草原也出霉拉拉。想招努佐才另留 18 朵换弓。'],
+  ['b5',300,'阿尔西内乌斯大桥','alcineus-span',50,'柯夏鲁湖','kothar-lake',30,
+    '出帝都向西，第一个鱼点就能派。南边柯夏鲁湖的雀鳝占 20%，缺两种鱼时换那里。'],
+  ['a6',320,'异教徒洞窟','heretics-cave',35,'尼古利亚矿山','niraga-mine',20,
+    '西北过赞塔关去异教徒洞窟，可顺做调查队支线。西边矿山自己采为 29%。交 20 后另留 10 强化弓。','派兵'],
+  ['b6',320,'戈拉草原带','gaura-grassland',30,'瓦雷利峡谷','valeri-gorge',20,
+    '要菱花就去帝都西边。菱花够了，去城南偏东的瓦雷利峡谷，顺带采太阳果（35%）。'],
+  ['a7',320,'送行岩','farewell-stone',100,'瓦雷利峡谷','valeri-gorge',35,
+    '雷基亚镇招兵后向东南走。没打算出远门就用帝都南边的峡谷，和霉拉拉一起收。'],
+  ['b7',320,'佩鲁萨海岬','peluza-cape',40,'恩迪小漩涡','edne-whirlpools',35,
+    '送行岩继续往东南，到海岬就能收。已出海可改去达那海的小漩涡，硬鱼占 20%。远海静寂之海有 90% 肉鲣。'],
+  ['a8',320,'索西艾湾','socie-bay',25,'庞加湾','pasha-bay',30,
+    '南下从莱伊·欧港一带出海，白鳟也占 40%。若已在北边里尔海，庞加湾还出第 11 章的里尔鱼（25%）。'],
+  ['b8',320,'拉冬湖','ladon-lake',75,'恩凯拉杜斯桥','enceladus-bridge',40,
+    '帝都右边的桥随时可顺手收。往西南去阿奇纽村时，再南下拉冬湖补齐。拉冬狗鱼是另一种鱼。'],
+  ['a9',320,'贝拉托利之谷','velatori-valley',80,'伯纳德岭','bernard-pass',40,
+    '名声 4 后走通往塔雷亚的关口。西北山谷主收洛卡。去伯纳德岭同时可收太阳果（30%）。'],
+  ['b9',350,'佐托湖','zeet-lake',30,'柯夏鲁湖','kothar-lake',20,
+    '先清点前几章西桥和城南的存货。缺口大再往西北去佐托湖，白鳟占 60%。留给战备的 10 条别换掉。'],
+  ['a10',350,'焚草沙丘','scorched-grass-dunes',95,'笑面岩','smiling-stone',60,
+    '往西去兰巴斯沙漠。经过扎斯塔聚落、索鲁特湖方向，先看笑面岩。更深入沙漠再去焚草沙丘。'],
+  ['b10',350,'鲁贝斯之森','rubess-forest',99,'死将之塚','fallen-generals-barrows',90,
+    '森林在帝都西南，99% 指迷宫派兵。追「原初的结晶」时可在梅利亚斯的死将之塚顺手采。','派兵','探索'],
+  ['a11',350,'帕恩朵拉鱼巢','pandora-shoal',50,'庞加湾','pasha-bay',25,
+    '从北边的帕恩朵拉港都出海。在庞加湾收硬鱼时先留里尔鱼。第 10 章若想借船给人，先办海上采集。'],
+  ['b11',350,'挪亚洞窟','nowahs-cave',70,'星珊瑚之海','montastraea-sea',95,
+    '帝都东南的挪亚洞窟派兵有 70%，自己挖为 30%。在里尔海可就近转星珊瑚之海，没船就走陆路。','派兵','探索']
+];
+export const materials=sites.map(([key,renown,first,loc1,rate1,other,loc2,rate2,tip,mode1='探索',mode2=mode1])=>{
+  const ch=Number(key.slice(1)), start=chapters[ch-1].start;
+  const [name,qty]=supplies[ch][Number(key.startsWith('b'))].split(' ×');
+  return {key,ch,start,name,qty:Number(qty),renown,first,loc1,rate1,other,loc2,rate2,tip,mode1,mode2};
+});
+export const dispatchLimit=rank=>2+Number(rank>=5)+Number(rank>=7)+Number(rank>=9);
+export const recruitRank=rank=>rank>=9?'B':rank>=7?'C':rank>=5?'D':'E';
+export const xpAt=rank=>rank<=1?0:rank*1000-1200;
+export const fieldStore='fefw.theodora.field.v1';
+export const deadlineTasks=[
+  ['night','于夜晚出没的怪物','白天在露天市场接，夜里到市区深处打怪，再白天回报。最好 3/19 晚前打完。',5],
+  ['him','想要更了解他','大斗技场前广场接，去旅舍附近问对方，再回广场交。',5],
+  ['axes','报复恶徒','在大斗技场前广场接，去内皮亚之森清敌，可与菱花同路。',6],
+  ['expedition','洞窟调查队的去向','交亚曼菊完成「花瓣承载的心意」后再接。去异教徒洞窟调查，顺便派兵采玉钢。',6],
+  ['crystal','原初的结晶','两条路线已通的重点。调查队回报后再接，去死将之塚取魂之结晶，回来交给魔道士，奖励修道会之杖。',6],
+  ['pearls','幻之虫珍珠 2','先确认「幻之虫珍珠」与「不祥的献祭集团」已完成。留 2 颗大粒虫珍珠，小颗不算。',6]
+];
+export const plans={
+  5:['西桥收鱼，另一队备货','第 5 章教学在内皮亚之森派兵拿菱花。先查「已完成」，不要重复交。名声 2 先收索绯雅。','第 6 章先交玉钢 20、霉拉拉 10。想强化试作品 11 号再留 10 玉钢。'],
+  6:['招兵、取玉钢，给两场限时活动留空','先找波拿帕尔特听特别赛消息。教学到雷基亚镇招兵，顺路往东南备货。4/6 晚和 4/10 午都回帝都。','沿送行岩、佩鲁萨海岬一带，各备 30 个太阳果和肉鲣。去奇拉村时先买 5 份沙虫肉。'],
+  7:['沿海收鱼，走南边补下一章','凑满太阳果和肉鲣各 30。沙虫肉给哪吒留 3 份，另交支线要再留 5 份。','从阿奇纽村南下拉冬湖，备泥鳅 35。去达那海时留硬鱼 10 条。'],
+  8:['补齐鱼类，再走西北山地','硬鱼在索西艾湾或庞加湾补。缺泥鳅、路程又紧，就回帝都东桥。','先看雀鳝库存，差得多就去佐托湖。往塔雷亚时顺收洛卡 35。'],
+  9:['先做西北两项，再往沙漠','洛卡和雀鳝齐了就转线。7/31 结束后直接到 8/25。','去西边备沙漠黍 35。回城途中在鲁贝斯之森派兵收毒石 35。'],
+  10:['出海的事办完再借船','近海目标优先，去帝都斗技场附近答应借船前，确认里尔鱼的数量。9/2–8 找蕾达会推进至 9/9。','备里尔鱼 35、海星石 35。还没石头可走陆路去挪亚洞窟。'],
+  11:['最后两项，先查早前的存货','海上未办完就先看船是否归还。海星石也能在挪亚洞窟派兵取得。','10/15 前尽量把长途收集收尾。第 12 章回城交齐，和凯伊对话放在最后。'],
+  12:['离城前回报，先别找凯伊','第 12 章没有新增战备。14 项可跨章交，游戏内总期限 10/24。','按缺口补采。兵种已经解锁的话，先保住城外外传、招募和主力装备。']
+};
+export function remaining(list,checked,stock){
+  return list.filter(m=>!checked[m.key]).map(m=>({...m,missing:Math.max(0,m.qty-(Number(stock[m.key])||0))}));
+}
+export function adviceFor(ch,checked,stock,rank){
+  const current=remaining(materials.filter(m=>m.ch<=ch),checked,stock);
+  const next=remaining(materials.filter(m=>m.ch>ch && m.ch<=ch+2),checked,stock);
+  const due=current.filter(m=>m.missing>0).sort((a,b)=>b.ch-a.ch||b.renown-a.renown);
+  if(ch===5)next.sort((a,b)=>a.ch-b.ch||Number(b.key==='b6')-Number(a.key==='b6'));
+  const targets=[...due,...next.filter(m=>m.missing>0)];
+  return {current,ready:current.filter(m=>m.missing===0),next,send:targets.slice(0,dispatchLimit(rank))};
+}

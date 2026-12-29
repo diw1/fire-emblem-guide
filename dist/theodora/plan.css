@@ -250,3 +250,30 @@ footer span{margin-right:auto}
   .story .stepper button{font-size:15px;height:41px;padding:0 3px}
 }
 @media(max-width:370px){.story .stepper button{font-size:14px}}
+
+#brief{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-top:14px;padding:15px 20px;background:#e8f3ef;border:1px solid #c7dfd5;border-left:4px solid #1e6a61;border-radius:10px}
+#brief strong{font-size:16px;color:#16494a}#brief p{color:#385b5e;font-size:14px}
+#brief a{flex-shrink:0;font-weight:680;font-size:15px;text-decoration:none;padding:9px 13px;background:#fff;border:1px solid #aacbc5;border-radius:7px}
+#brief a:hover{color:white;background:#165851}
+.guided{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:740px){#brief{display:block;padding:12px 15px}#brief a{display:inline-block;padding:6px 10px;margin-top:8px;font-size:14px}#brief p{margin-top:2px}.guided{grid-template-columns:1fr}}
+@media print{#brief{display:none}}
+
+.team{padding:15px 20px;background:#fdfbf4;border:1px solid #d6ccac;border-radius:14px;margin:0 0 14px;display:grid;grid-template-columns:1fr auto;align-items:center;gap:9px 22px}
+#team[hidden]{display:none}
+.team-bar{grid-column:1/-1;display:flex;gap:15px;align-items:center}
+.team-bar label,.team-help,.early small{font-size:13px;font-weight:700;color:#835729}
+.team-bar select{max-width:100%;font:inherit;font-size:14px;font-weight:700;padding:8px 11px;background:#fff;border:1px solid #d0c7af;border-radius:9px;color:#163d44}
+.team p{margin:0;font-size:14px;line-height:1.75}
+.early .headrow{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.early .headrow a{white-space:nowrap;font-size:13px}
+.early p{font-size:14px;line-height:1.85;margin:.8em 0}
+.early b{color:#163d44}
+.early h3{font-size:20px;margin:7px 0}
+.early a{color:#006660;font-weight:600}
+.alt-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:18px 0}
+.alt-grid article{padding:20px;border:1px solid #d6ded8;background:#f5f9f6;border-radius:14px;font-size:13px;scroll-margin-top:95px}
+.alt-grid article.active{border-color:#749b89;box-shadow:inset 0 4px #237066}
+.alt-grid article.active small:before{content:'已选 · '}
+#early,#team{scroll-margin-top:90px}
+@media(max-width:720px){.team,.alt-grid{grid-template-columns:minmax(0,1fr)}.team{padding:14px}.team-bar{flex-wrap:wrap;gap:7px}.team-bar select{flex:1 1 235px;min-width:0} .alt-grid article{padding:16px}.early .headrow{flex-wrap:wrap}.early h2{font-size:19px}}
