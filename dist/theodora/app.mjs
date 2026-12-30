@@ -372,7 +372,6 @@ function chapterTasks(){
   const todo=rounds[c].filter(([k])=>{
     if(k==='duelTalk')return d<406;
     if(k==='boat')return d<909;
-    if(k==='worm')return !saved.u13;
     if(k==='jump')return d<728;
     if(k==='orbs')return d<913;
     if(k==='license' && fame() && fame()<8)return false;
@@ -524,6 +523,18 @@ function notices(){
 }
 function sideQuests(){
   const c=chapter.id;
+  if(c>=5 && c<=7){
+    const meat=[];
+    if(!saved.u13){
+      const token=c===7?'worm':'wormVisit'+c;
+      meat.push(row(token,'去异教徒洞窟打沙虫',
+        '从赞塔关到沃丹岭停一下，往北进洞。亲自打普通敌群，沙虫会混在里面。清完就勾本章，换章后再来。','第 '+c+' 章'));
+    }
+    if(c>=6)meat.push(row('portMeat','港口老人 · 令人怀念的苦味',
+      '3/22 起到帝都下层港口接，5/28 主战前交 5 份。按任务日志决定是否做。奖励太阳石 ×2、3,000G 和 80 名声。','可选'));
+    const tip=saved.u13?'哪吒已入队，只看支线是否还在。':done('portMeat')?'哪吒还要 3 份，名声 6、支援 2。':'哪吒先留 3 份。另做港口支线才需再攒 5 份。单章不保证凑齐。';
+    section('沙虫肉 · 换章刷新',meat,tip,fieldUrl('worm'));
+  }
   if(c!==5&&c!==6)return;
   const list=deadlineTasks.filter(t=>t[3]===c).map(([key,name,tip])=>row(key,name,tip,c===5?'3/21 前':'4/20 前'));
   section(c===5?'本章到期的城内委托':'主战前要回报的支线',list,'前两线已完成的共通任务可能自动结算，按本线日志查漏。',fieldUrl('timing'));

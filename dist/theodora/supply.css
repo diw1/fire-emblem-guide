@@ -146,3 +146,15 @@ input[type=checkbox]{width:21px;height:21px;margin:0;accent-color:var(--jade)}
 
 .reserve{background:#faf6e9;padding:15px 22px;border-radius:13px;border:1px solid #e7dcbf;line-height:1.75;font-size:14px;margin:16px 0}
 .reserve strong{color:#775322}.reserve a{font-weight:700;color:#146761}.reserve p{margin:4px 0}
+
+.worm-path{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;background:#eff6f1;color:var(--deep);border:1px solid #cee1d8;border-radius:9px;padding:15px 18px;margin-top:14px;font-size:15px}
+.worm-path a{font-weight:700}
+.worm-path span{color:var(--jade);font-weight:700}
+#worm ol li{margin:10px 0}
+.worm-sources{font-size:14px;line-height:1.8;margin:16px 0 0}
+.worm-sources p{margin:9px 0}
+.worm-sources summary{font-weight:700;cursor:pointer;color:var(--jade)}
+@media(max-width:720px){
+ .worm-path{display:grid;grid-template-columns:18px 1fr;gap:7px 8px;padding:12px;font-size:14px}
+ .worm-path b{grid-column:2}
+}
