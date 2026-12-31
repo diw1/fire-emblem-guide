@@ -1,5 +1,5 @@
 import {chapters,dates,chapterAt,parseDate,stamp,md,teamModes,teamFor} from './route.mjs';
-import {materials,dispatchLimit,recruitRank,fieldStore,plans,adviceFor,xpAt} from './field.mjs';
+import {materials,dispatchLimit,recruitRank,fieldStore,plans,adviceFor,xpAt,chapterForecast} from './field.mjs';
 
 const $=id=>document.getElementById(id);
 const all=q=>Array.from(document.querySelectorAll(q));
@@ -25,8 +25,10 @@ let stock=field.stock||{};
 const preferredDay=parseDate(query.get('date')) ?? (dates.includes(progress.date)?progress.date:null);
 const initial=Number(query.get('chapter')) || chapterAt(preferredDay)?.id || Number(progress.date?0:saved.hire);
 let ch=valid(initial,5,12)?initial:5;
-let rank=[query.get('fame'),progress.fame,field.rank].map(Number).find(n=>valid(n,1,12)) || 2;
-const gapForRank=()=>valid(field.gap,1,rank===1?800:1000) && field.rank===rank?field.gap:'';
+let rank=[query.get('fame'),progress.fame,field.rank].map(Number).find(n=>valid(n,1,12)) || ([7,8].includes(ch)?6:2);
+const reportSignature=()=>materials.filter(m=>saved[m.key]).map(m=>m.key).join('.');
+const gapForRank=()=>valid(field.gap,1,rank===1?800:1000) && field.rank===rank &&
+  (![7,8].includes(ch) || (field.reported===reportSignature()&&field.gapChapter===ch))?field.gap:'';
 let tag='all';
 function node(type,text,cls=''){
   const n=document.createElement(type);
@@ -38,7 +40,15 @@ function save(){
   field.rank=rank;
   field.stock=stock;
   field.gap=$('gap').value;
+  field.reported=reportSignature();
+  field.gapChapter=ch;
   write(fieldStore,field);
+}
+function firstUnmet(c){
+  if(c===8&&!saved.u11)return '亚历珊德拉先送鞑古扎鼠尾粟，名声 6、支援 1 就能邀。';
+  if(!saved.u13)return '哪吒名声 6、支援 2，给他留 3 份沙虫肉。';
+  if(!saved.u8)return '卡塔妮雅名声 7、支援 3，达标就试邀。';
+  return '';
 }
 function linkDay(){
   const u=new URL('./',location.href);
@@ -55,7 +65,31 @@ function linkDay(){
   $('mealTip').textContent=dinner.length?'先送首礼，女王优先带'+dinner.slice(0,2).map(p=>p.name).join('、')+'同桌。':'支援已够就先办交涉。';
   const bowNote=team.useBow?' 选了皮特鲁，免留换弓的 18 朵菱花。':' 决定招努佐，才要另留 18 朵菱花换弓。';
   $('fish').textContent=(saved.u15?'大刀已入队。库存只填交鱼后剩下的数量。':(team.useAxe?'已选大刀。':'想换下班迪兹，可先练大刀。')+'第 5 章送微甜的烤点心（30G），名声 5、支援 2，交 2 条柯夏鲁雀鳝。第 9 章战备另交 10 条。西桥收白鳟时顺手留，不够再去南边柯夏鲁湖。')+bowNote;
-  for(const a of all('#timing a')){
+  const current=ch===7||ch===8, detail=ch===7||ch===8||ch===9;
+  $('jump78').hidden=!detail;
+  $('go78').href=ch===7?'#c7':'#c8';
+  $('branch78').href=ch===7?'#port7':'#letter';
+  $('branch78').textContent=ch===7?'港口到期任务':'密信选择';
+  $('main78').href=ch===7?'#battle7':'#battle8';
+  $('main78').textContent=ch===9?'上章雾战':'主战';
+  $('go78').textContent=ch===9?'上章路线':'第 '+ch+' 章周计划';
+  $('fieldPDF').href=detail?'./Theodora-78.pdf':'./Theodora-field.pdf';
+  $('fieldPDF').textContent=detail?'7、8 章 PDF ↓':'下载 PDF ↓';
+  for(const a of all('.current-timing'))a.href=detail?$('go78').href:'#timing';
+  const lead=ch===7?'c7':'c8',other=ch===7?'c8':'c7';
+  const placement=detail?$('order'):$('clothes');
+  if(placement.nextElementSibling!==$(detail?lead:'c7'))
+    placement.after($(detail?lead:'c7'),$(detail?other:'c8'));
+  $('bowNote7').textContent=team.useBow?'你选了皮特鲁。名声 7、支援 3 后接本人委托，不用另收换弓的菱花。':
+    '要招努佐，现在用菱花 ×6 在旺达尔商会换第二把普通铁弓。缺一把可查第 7 章起帝都武器店，原价 1,500G，普通版库存 1 把。';
+  $('bowNote8').textContent=team.useBow?
+    (saved.u16?'皮特鲁已加入，和莉利安轮换，练箭 B。':'你选了皮特鲁，名声 7、支援 3 后接委托，艾基纳山取幻之津吉，回城交付。不用留铁弓。'):
+    '努佐第 9 章起能招，名声 6、支援 1。第三把普通铁弓用菱花 ×6 换。准备普通版共 3 把，另留鱼酱 1 份首礼。';
+  const nextHire=firstUnmet(ch);
+  if(current)$('fish').textContent=(team.useAxe?(saved.u15?'大刀已在队，雀鳝留给战备。':'要招大刀先留 2 条雀鳝，战备另留 10 条。'):'班迪兹名声 8、支援 1，若预选赛未结束等退赛后再谈。')+
+    (nextHire?' '+nextHire:'')+(team.useBow?' 皮特鲁用点心补到支援 3。':' 努佐的普通铁弓与鱼酱分开留。');
+  for(const a of all('#timing a, .chapter78 .schedule a, .read78')){
+
     const other=new URL(a.href);
     if(other.origin!==location.origin)continue;
     other.searchParams.set('fame',rank);
@@ -72,6 +106,7 @@ function dispatch(){
   $('datehint').textContent=md(chapter.start)+' - '+md(chapter.end)+'　'+limit+' 个派兵位 · '+(ch===5?'第 6 章才可招新兵':'招募最高 '+recruitRank(rank)+' 阶')+'。章节按预览切换。';
   $('objective').textContent=fifthDone?'按未备齐的材料重新派队。别漏掉占卜和需要白天回报的支线。':today;
   $('forward').textContent=(ch<11?'下一章　':'收尾　')+next;
+  if(ch===7&&rank>=7)$('objective').textContent='名声 7 可派 4 队。优先补本章两项，再收硬鱼和拉冬泥鳅。已够的先回帝都上层交付。';
   const out=$('orders');
   out.replaceChildren();
   if(result.ready.length){
@@ -90,6 +125,8 @@ function dispatch(){
       ch===5 && m.key==='b6'?'城南偏东，霉拉拉 20% 和太阳果 35%':
       ch===5 && m.key==='a6'?'经赞塔关，顺做洞窟调查':
       ch===5 && m.key==='b5'?'帝都正西第一个鱼点，白鳟 50%':
+      ch===7 && m.key==='b8'?'拉冬湖 75% · 没到湖边先派帝都东桥 40%':
+      [7,8].includes(ch) && m.key==='a8'?'南海 25% · 已在北海选庞加湾 30%':
       m.mode1+' '+m.rate1+'%　备选 '+m.other;
     info.append(node('span',details));
     card.append(node('i',String(i+1).padStart(2,'0')),info,node('em','↓'));
@@ -111,6 +148,14 @@ function dispatch(){
     while(end<12 && xpAt(end+1)<=projected)end++;
     forecast='按库存，现在可交 '+readyPoints+' 点。'+(end>rank?'未交项目全清可到名声 '+end+'。':'未交项目全清后，离名声 '+(rank+1)+' 还差 '+(needed-reward)+' 点。');
   }else forecast='填「距升级还差」后可估算等级。'+(rank===2?'名声 3 多一道菜单，名声 4 可考中级，名声 5 多一个派兵位。':rank<5?'名声 5 可同时派 3 队，并开放激励演讲。':rank<8?'名声 7 可派 4 队，名声 8 可考上级。':'名声 9 可派满 5 队。');
+  const current=ch===7||ch===8;
+  $('projection78').hidden=!current;
+  $('projection78').textContent=current?chapterForecast(ch,rank,saved,gap.value)+' 交付后按游戏重新填写差额。':'';
+  $('history78').hidden=!current;
+  const totals=$('rankline').parentNode;
+  if(current&&totals.parentNode!==$('history78'))$('history78').append(totals);
+  if(!current&&totals.parentNode===$('history78'))$('order').append(totals);
+  if(current)$('rankline').textContent='含旧章未勾项目共 '+result.current.length+' 项，合计 '+(5500*result.current.length).toLocaleString('en-US')+'G、'+reward+' 名声（不含主战）';
   $('forecast').textContent=forecast+(ch===5?' 教学的 100 点若已入账，请先勾菱花。':'');
 }
 function filter(value){
@@ -144,10 +189,10 @@ function refresh(){
   filter(tag);
 }
 function adjust(){
-  const prev=rank;
+  const prev=rank,prevChapter=ch;
   rank=Number($('fame').value);
   ch=Number($('chapter').value);
-  if(rank!==prev)$('gap').value='';
+  if(rank!==prev||ch!==prevChapter&&[ch,prevChapter].some(x=>[7,8].includes(x)))$('gap').value='';
   const u=new URL(location.href);
   u.searchParams.set('chapter',ch);
   u.searchParams.set('fame',rank);
@@ -178,6 +223,10 @@ for(const b of all('#filters button'))b.onclick=()=>filter(b.dataset.tag);
 for(const b of all('input[data-shared]'))b.onchange=()=>{
   const key=b.dataset.shared;
   saved=load(guideKey)??saved;
+  if([7,8].includes(ch)&&/^[ab]\d+$/.test(key)&&!!saved[key]!==b.checked){
+    $('gap').value='';
+    save();
+  }
   if(b.checked)saved[key]=true;
   else delete saved[key];
   const old=b.getBoundingClientRect().top;

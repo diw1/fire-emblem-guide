@@ -277,3 +277,13 @@ footer span{margin-right:auto}
 .alt-grid article.active small:before{content:'已选 · '}
 #early,#team{scroll-margin-top:90px}
 @media(max-width:720px){.team,.alt-grid{grid-template-columns:minmax(0,1fr)}.team{padding:14px}.team-bar{flex-wrap:wrap;gap:7px}.team-bar select{flex:1 1 235px;min-width:0} .alt-grid article{padding:16px}.early .headrow{flex-wrap:wrap}.early h2{font-size:19px}}
+
+#quick78{display:flex;gap:6px 17px;flex-wrap:wrap;margin:9px 0 0;padding:2px 4px;font-size:14px}
+#quick78 a{display:inline-block;font-weight:650;padding:4px 0}
+#quick78 a:last-child{color:var(--copper)}
+.letter-choice label{display:block;font-size:18px;font-weight:700}
+.letter-choice select{width:100%;margin-top:10px;font-size:16px}
+.letter-choice .letter-pick,.letter-choice .letter-other{line-height:1.72;margin-top:9px;padding:10px 13px;background:#edf6f1;border-inline-start:3px solid var(--jade);font-size:15px}
+.letter-choice .letter-other{background:#fbf4e8;border-color:var(--copper)}
+.letter-choice a{font-size:14px}
+@media print{#quick78{display:none}}

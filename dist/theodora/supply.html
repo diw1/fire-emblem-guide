@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#122d35">
-  <meta name="description" content="赛奥朵拉篇 · 战备增强与招兵路线。查十四项战备、名声、帝都出发方向、联动任务与第 5、6 章限时活动。">
+  <meta name="description" content="赛奥朵拉篇 · 战备增强与招兵路线。查十四项战备、名声、帝都出发方向、联动任务与第 5–8 章限时活动。">
   <title>战备与招兵 · 女王线 | 火纹作战手册</title>
   <link rel="icon" href="../icon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="./plan.css">
@@ -12,13 +12,13 @@
   <script type="module" src="./supply.mjs"></script>
 </head>
 <body id="top">
-<a class="skip" href="#timing">跳到限时活动</a>
+<a class="skip current-timing" href="#timing">跳到限时活动</a>
 <header><div class="wrap topline">
   <a id="home" class="logo" href="./"><img src="../icon.svg" width="32" height="32" alt="">女王线日程</a>
   <nav aria-label="本页导航">
-    <a href="#timing">限时</a><a href="#trails">路线</a><a href="#army">招兵</a><a href="#stock">战备</a><a href="#clothes">服装</a>
+    <a class="current-timing" href="#timing">限时</a><a href="#trails">路线</a><a href="#army">招兵</a><a href="#stock">战备</a><a href="#clothes">服装</a>
   </nav>
-  <a class="old" href="./Theodora-field.pdf" download>下载 PDF ↓</a>
+  <a class="old" id="fieldPDF" href="./Theodora-field.pdf" download>下载 PDF ↓</a>
 </div></header>
 <main class="wrap">
   <section class="hero" aria-labelledby="title">
@@ -40,8 +40,11 @@
   <section class="sheet interactive" id="order" aria-labelledby="heading">
     <div class="headrow"><h2 id="heading">当前安排</h2><a href="#stock">填现有材料 ↓</a></div>
     <p id="objective"></p>
+    <div class="switch78" id="jump78" hidden><a id="go78" href="#c7">按周看路线</a><a id="branch78" href="#port7">到期任务</a><a id="main78" href="#battle7">主战</a><a href="./Theodora-78.pdf" download>第 7、8 章 PDF ↓</a></div>
     <div id="orders" aria-live="polite"></div>
     <div class="actionline"><span id="forward"></span><a href="./" id="day">看逐日清单 →</a></div>
+    <div class="projection78" id="projection78" hidden></div>
+    <details id="history78" hidden><summary>展开历章战备合计（与上方的本章奖励有重叠）</summary></details>
     <div class="renown"><b id="rankline"></b><span id="forecast"></span></div>
   </section>
   <noscript><p class="notice">以下路线和日期可直接阅读。要按库存重算、勾选和保留进度，请启用 JavaScript。</p></noscript>
@@ -51,6 +54,7 @@
     <a id="earlylink" href="./#early">查看提前招募和转职 →</a>
   </aside>
   <section class="sheet" id="timing">
+    <div class="switch78 small78"><a class="read78" href="./supply.html?chapter=7#c7">第 7 章 · 白银骑士团 →</a><a class="read78" href="./supply.html?chapter=8#c8">第 8 章 · 大回廊 →</a><a href="./Theodora-field.pdf" download>第 5、6 章 PDF ↓</a></div>
     <div class="headrow"><h2>第 5、6 章 · 重要时间</h2><a href="#top">回到开头 ↑</a></div>
     <p>红色标出限时剧情和比赛，日期可点进日程。过了时段就看下一项。共通任务可能在前两条线已结算，以这轮任务日志为准。</p>
     <div class="two">
@@ -398,6 +402,137 @@
       <label><input type="checkbox" data-shared="shirt4"><span><b>哈尔·哈里礼服</b>速度 +1　给莱桑达</span></label>
     </div>
   </section>
+  <section class="sheet chapter78" id="c7">
+    <div class="headrow"><h2>第 7 章 · 来自暗处的声音</h2><a href="#order">回派兵表 ↑</a></div>
+    <p>4/21 – 5/28　·　148 回合。红色为容易错过的日子。跑图日期是建议，地点名可打开地图。</p>
+    <p class="harvest78">4/21、5/6、5/20 是大潮日。<a href="https://yuphastemple.com/zh-hans/?guide=search-locations">加成日亲自探索</a>对应地点可获 Perfect，共 10 件，混合点会出不同材料。按手动探索算，别把每支派兵队也估成 10 件。</p>
+    <div class="switch78"><a class="read78" href="./?date=04-21">从章首开始勾选</a><a href="#port7">港口委托</a><a href="#battle7">主战</a><a class="read78" href="./supply.html?chapter=8#c8">切到第 8 章</a><a href="./Theodora-78.pdf" download>两章 PDF ↓</a></div>
+    <div class="two">
+      <article class="schedule"><h3>第一趟 · 帝都与东南 <small>4/21 – 5/7</small></h3>
+        <div class="focus"><a href="./?date=04-21">4/21 周六</a><div><b>先触发「恶徒的袭击」</b>中层市街道具店上方与亚历珊德拉对话 → 下层贫民窟靠近闪动的圆圈。<a href="https://yuphastemple.com/zh-hans/quests/missables/?quest=accosted-theodora">仅本章</a>。她 6/1 起才可招。</div></div>
+        <div><a href="./?date=04-21">同日</a><div><b>今天的送礼、训练和聚餐都先用</b>酒馆买鱼酱 3 份。要换弓就找下层旺达尔商会。今天大潮、玻璃辉节，出城可在<a href="https://annasnotebook.net/map/#place=world-9003">恩凯拉杜斯桥</a>亲自收泥鳅。</div></div>
+        <div><a href="./?date=04-22">4/22 周日</a><div><b>新一轮送礼后去东南</b><a href="https://annasnotebook.net/map/#place=world-6008">卡瓦拉关</a> → <a href="https://annasnotebook.net/map/#place=world-2006">雷基亚镇</a> → <a href="https://annasnotebook.net/map/#place=world-8092">送行岩</a> → <a href="https://annasnotebook.net/map/#place=world-9019">佩鲁萨海岬</a>。镇上可招兵，途中顺做日落堡垒。</div></div>
+        <div><a href="./?date=04-24">4/24 周二</a><div><b>史米尔诺斯的魔道祭</b>仍在城就半价训练、聚餐。活动次数已用完就继续跑图。</div></div>
+        <div><a href="./?date=04-29">4/29 周日</a><div><b>转西南，优先港口任务</b>取沙后先回帝都交，再接盗贼。往阿奇纽村南边走到拉冬湖。选大刀的队伍，本周礼物留到 <a href="./?date=05-04">5/4</a>。</div></div>
+        <div><a href="./?date=05-04">5/4 周五</a><div><b>大刀生日 · 选他才需安排</b>下层酒馆微甜的烤点心 30G。名声 5、支援 2，交雀鳝 ×2。若已在队，生日礼物随意。</div></div>
+        <div><a href="./?date=05-06">5/6 周日</a><div><b>建议今天回帝都</b>大潮、暗夜的蓄积日。若在东南，顺路在送行岩补果或海岬收鱼。别耽误明天中午观战。</div></div>
+        <div class="focus"><a href="./?date=05-07">5/7 中午</a><div><b>接待员 → 观战 · 全员箭术 +15、重装术 +10</b><a href="https://yuphastemple.com/zh-hans/quests/missables/?quest=arena-qualifier-rains-of-palma-theodora">预赛 帕鲁马之雨等</a>。12:00–17:59 在大斗技场前办理。免费，不消耗地图回合。</div></div>
+      </article>
+      <article class="schedule"><h3>第二趟 · 西北与回报 <small>5/8 – 5/28</small></h3>
+        <div><a href="./?date=05-08">5/8 起</a><div><b>要肉去西北，要战帖去东北</b><a href="https://annasnotebook.net/map/#place=world-6001">赞塔关</a> → <a href="https://annasnotebook.net/map/#place=world-8002">沃丹岭</a>停下 → 北上<a href="https://annasnotebook.net/map/#place=world-3001">异教徒洞窟</a>亲自打普通敌群。缺口大先看<a href="#worm">沙虫肉实测</a>。战帖在另一侧，回城后单独跑。</div></div>
+        <div><a href="./?date=05-11">5/11 周五</a><div><b>卡拉的艺术祭</b>训练、聚餐半价。本轮周活动若已做完，无需专程回城。</div></div>
+        <div><a href="./?date=05-13">5/13 周日</a><div><b>回报两件支线，开风弓和雕像</b>约帕交市民、战帖交可疑男子，回贫民窟接开采奇石。先看下方<a href="https://yuphastemple.com/zh-hans/quests/?quest=rare-stone-hunting">前置</a>，别空跑西南。</div></div>
+        <div><a href="./?date=05-17">5/17 周四</a><div><b>金乌的休息日</b>半价补练。露天市场给亚历珊德拉留鞑古扎鼠尾粟 1 件，原价 200G。</div></div>
+        <div><a href="./?date=05-20">5/20 周日</a><div><b>重点查 5/28 到期的四件</b>港口的盗贼与老人、日落堡垒和亚曼菊。今天大潮、玻璃辉节，都完成了再出海亲自补硬鱼。</div></div>
+        <div class="focus"><a href="./?date=05-27">5/27 周日</a><div><b>建议今天完成所有回报</b>周活动最后一轮。确认弓手、治疗和前排的军团兵，召回需要出击的队。</div></div>
+        <div class="focus"><a href="./?date=05-28">5/28 中午</a><div><b>主战 · 特鲁司白银骑士团</b>12:00 前办完重要事务。主战结束下一段从 <a href="./?date=06-01">6/1</a> 开始，不能靠 5 月余下几天补交。</div></div>
+      </article>
+    </div>
+    <div class="note"><strong>名声 6 · 三支队先这样派</strong><p>① <a href="https://annasnotebook.net/map/#place=world-8092">送行岩</a>收<a href="https://yuphastemple.com/zh-hans/quests/?quest=send-supplies-thry-fruit">太阳果 ×30</a>（100%）　② <a href="https://annasnotebook.net/map/#place=world-9019">佩鲁萨海岬</a>收<a href="https://yuphastemple.com/zh-hans/quests/?quest=send-supplies-carna-bonito">肉鲣 ×30</a>（40%）　③ <a href="https://annasnotebook.net/map/#place=world-9003">恩凯拉杜斯桥</a>先收下章泥鳅（40%），到<a href="https://annasnotebook.net/map/#place=world-9022">拉冬湖</a>改派（75%）。若本章有一项已经备齐，空队去<a href="https://annasnotebook.net/map/#place=world-9043">索西艾湾</a>补硬鱼。名声 7 开第 4 队。百分比为材料占比，一趟会混入别的材料。</p></div>
+    <div class="routes reports78">
+      <article id="port7"><h3>港口三步 · 后两步止于 5/28</h3>
+        <p><b>① 下层港口找士兵。</b> <a href="https://yuphastemple.com/zh-hans/quests/?quest=soil-survey">聚落残迹的土壤调查</a> → <a href="https://annasnotebook.net/map/#place=world-10021">梅古雷兹聚落残迹</a>取沙 → 回报，名声 +50。调查本身到 7/31，但要做下面两件就得提前。</p>
+        <p><b>② 回港口找村民。</b> 接<a href="https://yuphastemple.com/zh-hans/quests/?quest=defeat-aguinos-thieves">击退阿奇纽的盗贼</a>，过<a href="https://annasnotebook.net/map/#place=world-6003">阿格里斯关</a>往西南到<a href="https://annasnotebook.net/map/#place=world-10016">留赞堡垒</a>。回报得约帕 ×5、名声 +30。</p>
+        <p><b>③ 港口找老人。</b> <a href="https://yuphastemple.com/zh-hans/quests/?quest=a-taste-of-nostalgia">令人怀念的苦味</a>要沙虫肉 ×5，报酬太阳石 ×2、3,000G、名声 +80。若哪吒还没入队，先给他留 3 份。两件都做合计要 8 份。</p>
+      </article>
+      <article><h3>5/28 到期 · 再查这两件</h3>
+        <p><b>上层下参道找神官。</b> <a href="https://yuphastemple.com/zh-hans/quests/?quest=sinister-sacrifices">不祥的献祭集团</a>去<a href="https://annasnotebook.net/map/#place=world-10012">日落堡垒</a>击退诅咒师，回报得黑魔术指南书和 50 名声。</p>
+        <p><b>中层市街找观众。</b> <a href="https://yuphastemple.com/zh-hans/quests/?quest=petals-of-encouragement">花瓣承载的心意</a>去<a href="https://annasnotebook.net/map/#place=world-2001">亚曼村</a>买亚曼菊 1 朵，50G，交付得连携石和 50 名声。可沿东桥、内皮亚之森、常雾平原的暗道过去。</p>
+        <p>前两线已结算的共通任务按游戏日志跳过。第 6 章的调查队和原初结晶已过期，本章交花不能补开。</p>
+      </article>
+    </div>
+    <div class="routes reports78">
+      <article id="statues"><h3>第三条线 · 风弓到手再接雕像</h3>
+        <p>① 下层贫民窟找市民接<a href="https://yuphastemple.com/zh-hans/quests/?quest=a-taste-from-home">游子思念的味道</a>，交约帕 ×1。用盗贼奖励或去<a href="https://annasnotebook.net/map/#place=world-2008">阿奇纽村</a>买 500G。拿醋渍球根送哪吒，名声 +50。</p>
+        <p>② 中层广场找可疑男子接<a href="https://yuphastemple.com/zh-hans/quests/?quest=a-challenge">天下无双的战帖</a>，东北<a href="https://annasnotebook.net/map/#place=world-8032">索纳伊岭</a>击败真剑众，回报名声 +50。</p>
+        <p>③ 两件都回报后，下层贫民窟找罗语接<a href="https://yuphastemple.com/zh-hans/quests/?quest=rare-stone-hunting">开采奇石的委托</a>。西南<a href="https://annasnotebook.net/map/#place=world-3058">库加大森林带</a>取乌拉诺矿 ×3，7/31 前交，拿风弓和 80 名声。</p>
+      </article>
+      <article><h3>雕像可分趟 · 离城前交齐</h3>
+        <p>交矿后去上层下参道找帝国兵，先接<a href="https://yuphastemple.com/zh-hans/quests/?quest=legacy-of-a-legendary-sculptor">传奇雕刻家的遗产</a>，再去四处找。先到的点可以顺路做。</p>
+        <p><b>西</b>　<a href="https://annasnotebook.net/map/#place=world-8004">戈拉草原带</a>找茱拉　<b>北</b>　<a href="https://annasnotebook.net/map/#place=world-8035">乌兹纳岭</a>找卡拉。</p>
+        <p><b>南</b>　<a href="https://annasnotebook.net/map/#place=world-9023">布隆提斯湖</a>找幽·法丝　<b>东</b>　<a href="https://annasnotebook.net/map/#place=world-10014">索雷尔神殿主殿</a>找芙托娜。</p>
+        <p>10/24 离城前交齐，拿 5,000G、100 名声，马术、重装术、飞行术指南书各一本。两条线通关后才有这件。</p>
+      </article>
+    </div>
+    <div class="routes reports78">
+      <article><h3>名声 6 先招谁</h3>
+        <p>哪吒名声 6、支援 2。阿奇纽村买醋渍球根或扎斯塔聚落买瓶装腌菜。首礼后交沙虫肉 3 份，剑 C 转恶棍、剑 B 转游侠。</p>
+        <p>女王优先带哪吒和卡塔妮雅吃饭。卡塔妮雅送小粒特芙，名声 7、支援 3 就邀。空出位置再给奥琳琵娅送大粒特芙，预备名声 9、支援 3。</p>
+        <p><span id="bowNote7">要招努佐则换第 2 把普通铁弓。选皮特鲁可省下菱花。</span></p>
+      </article>
+      <article><h3>多余的兵怎么用 · 缺名声补什么</h3>
+        <p>迎宾馆前找军兵运输长。先保留出击用军团兵和 3–4 支采集队。送出的整队会消失，每 100 军备值换一本战术指南书，指挥术 +20。</p>
+        <p>到<a href="https://annasnotebook.net/map/#place=world-2006">雷基亚镇</a>可原价 3,000G 买必杀剑，交中层露天市场<a href="https://yuphastemple.com/zh-hans/quests/?quest=a-sword-of-deadly-renown">赫赫有名的必杀剑</a>，得 4,000G、铁斧、30 名声。</p>
+        <p>上层下参道西边接<a href="https://yuphastemple.com/zh-hans/quests/?quest=a-screeching-strange-shadow">蠢动的异形之影</a>，去<a href="https://annasnotebook.net/map/#place=world-14003">死将之塚</a>打怪，得玉钢和 80 名声。这两件都可留到 7/31。</p>
+      </article>
+    </div>
+    <div class="note" id="battle7"><strong>5/28 主战 · 6 名自选加 4 名客串</strong><p>四名客串打左边，主力管中路和右边，莉利安用弓打飞兵。三名牧师维持护罩，打倒第二名敌方就会推进，尽量同回合解决第二、三名。女王最大 HP 下降，退后用轰土。首领下马召援后集中打第二管。女王、迪托利希、蕾达任一败走都会失败。胜利<a href="https://yuphastemple.com/zh-hans/quests/?quest=main-theodora-1-7-1">名声 +600</a>。</p></div>
+  </section>
+  <section class="sheet chapter78" id="c8">
+    <div class="headrow"><h2>第 8 章 · 拜访特洛伊亚</h2><a href="#order">回派兵表 ↑</a></div>
+    <p>6/1 – 6/30　·　116 回合。第一趟先让大回廊目标打勾。到期仍未到过，就可能要重玩本章。</p>
+    <p class="harvest78">6/4、6/19 是大潮日。<a href="https://yuphastemple.com/zh-hans/?guide=search-locations">加成日亲自探索</a>对应地点可获 Perfect，共 10 件，混合点会出不同材料。按手动探索算，别把每支派兵队也估成 10 件。</p>
+    <div class="switch78"><a class="read78" href="./?date=06-01">从章首开始勾选</a><a href="#letter">交密信</a><a href="#battle8">主战</a><a class="read78" href="./supply.html?chapter=7#c7">切到第 7 章</a><a href="./Theodora-78.pdf" download>两章 PDF ↓</a></div>
+    <div class="two">
+      <article class="schedule"><h3>先保主线 · 再补支援 <small>6/1 – 6/15</small></h3>
+        <div><a href="./?date=06-01">6/1 周五</a><div><b>换章先收亚历珊德拉</b>名声 6、支援 1，送鞑古扎鼠尾粟后邀请。卡塔妮雅查名声 7、支援 3。买够本章的鱼酱，出门前同时接巨兽和潮虫。</div></div>
+        <div class="focus"><a href="./?date=06-01">第一趟</a><div><b>尽早走到大回廊，确认目的地打勾</b>往西南<a href="https://annasnotebook.net/map/#place=world-4020">萨拉基亚站</a>方向，顺路去<a href="https://annasnotebook.net/map/#place=world-8049">观月岭</a>，再往东偏北到<a href="https://annasnotebook.net/map/#place=world-8151">托利托帕特尔大回廊</a>。看任务栏 ✓，之后可以离开。若有开始主战选项，等杂事办完再选。</div></div>
+        <div><a href="./?date=06-03">6/3 周日</a><div><b>本章第二轮周活动</b>下面的周日是 <a href="./?date=06-10">6/10</a>、<a href="./?date=06-17">6/17</a>、<a href="./?date=06-24">6/24</a>。名声 7 观剧可带未入队的人，女王和目标选感想相同的演目。</div></div>
+        <div><a href="./?date=06-04">6/4 周一</a><div><b>大潮、暗夜的蓄积日</b>鱼和植物都加成。若仍在南边，补硬鱼或拉冬泥鳅。主线已打勾且人在西北，可去<a href="https://annasnotebook.net/map/#place=world-8108">贝拉托利之谷</a>采洛卡。</div></div>
+        <div><a href="./?date=06-10">6/10 周日</a><div><b>东北打虫，回城接鱼酱</b>去<a href="https://annasnotebook.net/map/#place=world-14002">虫穴</a>打成群害虫。与巨兽两件都结算，才去中层旅舍交 5 份鱼酱。出发前看下方密信两种结局。</div></div>
+        <div><a href="./?date=06-14">6/14 周四</a><div><b>芙托娜的命运祭 · 留在帝都</b>训练、聚餐半价。名声 8 可在剧场出演。观剧和出演共用一次，有人待招先观剧。</div></div>
+        <div class="focus"><a href="./?date=06-15">6/15 中午</a><div><b>接待员 → 观战 · 全员斧术 +25、马术 +20</b><a href="https://yuphastemple.com/zh-hans/quests/missables/?quest=arena-qualifier-twin-jewels-of-arago-theodora">预赛 亚拉格双璧等</a>。12:00–17:59 在大斗技场前办理。免费，不消耗地图回合。</div></div>
+      </article>
+      <article class="schedule"><h3>再取密信 · 备战雾图 <small>6/16 – 6/30</small></h3>
+        <div><a href="./?date=06-17">6/17 周日</a><div><b>金乌的休息日 · 交信前另存档</b>本周去西北<a href="https://annasnotebook.net/map/#place=world-16013">无人仓库</a>。先接任务才有信，拿到后只交一方。7/31 前仍能交，不要为了密信牺牲主线。</div></div>
+        <div><a href="./?date=06-19">6/19 周二</a><div><b>大潮、玻璃辉节 · 西北兼收下章材料</b>去<a href="https://annasnotebook.net/map/#place=world-8108">贝拉托利之谷</a>派兵收洛卡。往北到<a href="https://annasnotebook.net/map/#place=world-9033">佐托湖</a>亲自收雀鳝，鱼和矿石有加成。回程查满载情况。</div></div>
+        <div><a href="./?date=06-24">6/24 周日</a><div><b>最后一轮周活动和考试</b>先交能交的战备，名声 8 查上级考试。缺票去<a href="https://annasnotebook.net/map/#place=world-2022">王都美盖拉</a>，市场每章 1 张原价 3,000G。帝都第 10 章才卖。</div></div>
+        <div><a href="./?date=06-27">6/27 起</a><div><b>八人整备，留解毒剂</b>收回要出战的军团兵。西洛可跟侧翼补远攻，卡塔妮雅绕地形，飞行单位先避开毒弓。</div></div>
+        <div class="focus"><a href="./?date=06-29">6/29 周五</a><div><b>建议最后检查大回廊 ✓</b>若仍没到过，优先赶往主线地点。6/29 是预留时间，实际截止为 6/30，请看游戏剩余回合。</div></div>
+        <div class="focus"><a href="./?date=06-30">6/30</a><div><b>大回廊主战 · 20 回合内击败努佐</b>女王不能败走。战后剧情进迷途之森先问波拿帕尔特，按蝴蝶数 1 → 3 → 2 → 1 → 3 选路。</div></div>
+      </article>
+    </div>
+    <div class="note"><strong>名声 7 · 四队分开收，库存齐就换点</strong><p>① <a href="https://yuphastemple.com/zh-hans/quests/?quest=send-supplies-steelfish">硬鱼 ×10</a>，北海<a href="https://annasnotebook.net/map/#place=world-9024">庞加湾</a> 30%，南边从<a href="https://annasnotebook.net/map/#place=world-2009">莱伊·欧港</a>出海到<a href="https://annasnotebook.net/map/#place=world-9043">索西艾湾</a> 25%。② <a href="https://yuphastemple.com/zh-hans/quests/?quest=send-supplies-ladon-loach">拉冬泥鳅 ×35</a>，<a href="https://annasnotebook.net/map/#place=world-9022">拉冬湖</a> 75%，赶时间就用帝都东桥 40%。③ <a href="https://yuphastemple.com/zh-hans/quests/?quest=send-supplies-roca">洛卡 ×35</a>，<a href="https://annasnotebook.net/map/#place=world-8108">贝拉托利之谷</a> 80%。④ <a href="https://yuphastemple.com/zh-hans/quests/?quest=send-supplies-kothar-gar">柯夏鲁雀鳝 ×10</a>，<a href="https://annasnotebook.net/map/#place=world-9033">佐托湖</a> 30%，去不了先用<a href="https://annasnotebook.net/map/#place=world-9005">柯夏鲁湖</a> 20%。只有 3 队先收两项本章材料，再看西北缺口。</p></div>
+    <div class="routes reports78">
+      <article id="letter"><h3>密信前置 · 三步都要回报</h3>
+        <p>① 下层旺达尔商会找旅行商人，接<a href="https://yuphastemple.com/zh-hans/quests/?quest=huge-hairy-beasts">全身长满毛的巨兽</a>。去西南<a href="https://annasnotebook.net/map/#place=world-8049">观月岭</a>打暴食巨兽，回报名声 +80。</p>
+        <p>② 下层西侧找士兵，接<a href="https://yuphastemple.com/zh-hans/quests/?quest=blight-louse-extermination-request">驱除潮虫的委托</a>。东北<a href="https://annasnotebook.net/map/#place=world-14002">虫穴</a>打完回报名声 +50。前两件顺序不限。</p>
+        <p>③ 中层旅舍向富豪交<a href="https://yuphastemple.com/zh-hans/quests/?quest=garum-garum-garum">鱼酱、鱼酱、鱼酱！</a>。六种合计 5 份，同种也行。拿 8,000G、混合药、100 名声，之后才开放两件密信委托。</p>
+      </article>
+      <article><h3>鱼酱最少跑图的买法</h3>
+        <p><b>第 7 章先存 3，换章后再买 2。</b> 帝都下层酒馆礼物商人，<a href="https://yuphastemple.com/zh-hans/?item=garum">普通鱼酱</a>原价 50G，每章 3 个，合计 250G。不要把这 5 份送掉。</p>
+        <p>若到 6 月才开始，6 月买 3、7 月补 2 也来得及，7/31 前要留出做密信的时间。</p>
+        <p>想在本章交齐就顺路补货。<a href="https://annasnotebook.net/map/#place=world-2009">莱伊·欧港</a>市场 100G、<a href="https://annasnotebook.net/map/#place=world-2005">帕恩朵拉港都</a>市场 150G。另可查<a href="https://annasnotebook.net/map/#place=world-2041">尼札港</a>或海都阿雷库托市场，原价各 300G。</p>
+      </article>
+    </div>
+    <div class="note"><strong>先接任务 → 西北无人仓库探索 → 交信前另存档</strong><p>在帝都找下方的委托人，接到任务后再到<a href="https://annasnotebook.net/map/#place=world-16013">无人仓库</a>拿「盖有红印的密信」。同一封信只能交一方，7/31 前完成。<b>先查第 4 章<a href="https://yuphastemple.com/zh-hans/quests/?quest=the-fabled-insect-pearl">幻之虫珍珠</a>第一件是否已完成。</b> 前两条线做过的共通任务会继承。若三条线都没做过，后续可能被卡住，建议交百夫长先拿名声。<a class="read78" href="./?chapter=8#choice78">在逐日表记录交信对象 →</a></p></div>
+    <div class="routes reports78">
+      <article id="knight78" class="preferred78"><h3>前置齐 · 下层港口交给可疑的骑士</h3>
+        <p>交<a href="https://yuphastemple.com/zh-hans/quests/?quest=a-letter-of-some-gravity">未送达的密信</a>，立即得 1,000G、名声 +30。后续可拿<a href="https://yuphastemple.com/zh-hans/?item=haze-badge">阳炎的勋章</a>，剑、弓命中至少打 5 点，重 3，适合莉利安打高防目标。</p>
+        <p><b>第 10 章 9/16 前</b>　完成<a href="https://yuphastemple.com/zh-hans/quests/?quest=its-name-is-da-mina">其名为达·米纳</a>，再接<a href="https://yuphastemple.com/zh-hans/quests/?quest=assassination-no-questions">没有理由的暗杀</a>，去下层升降机附近找骑士，<a href="https://annasnotebook.net/map/#place=world-14011">姆兹拉尸洞</a>击败伊诺并回报。暗杀仅在这一章。</p>
+        <p><b>第 11 章 10/15 前</b>　讨伐狂暴的魔像 → <a href="https://yuphastemple.com/zh-hans/quests/?quest=cant-go-home">充满回忆的家</a>，接取后去<a href="https://annasnotebook.net/map/#place=world-2019">贝涅托那许村</a>买翼狮子钥匙 8,000G。随后接<a href="https://yuphastemple.com/zh-hans/quests/?quest=a-lost-object">回收不明物品的委托</a>，<a href="https://annasnotebook.net/map/#place=world-3044">伊亚佩托斯大洞窟</a>取女爵的宝剑，10/24 离城前交。</p>
+      </article>
+      <article><h3>急用名声 · 上层游乐区找百夫长</h3>
+        <p>交给丹尼艾鲁完成<a href="https://yuphastemple.com/zh-hans/quests/?quest=for-the-empires-safety">为了帝国的安全</a>。立即得名声 +200 和中级考试票证。比骑士多 170 名声，这条线拿不到勋章。</p>
+        <p><b>第 10–11 章</b>　完成<a href="https://yuphastemple.com/zh-hans/quests/?quest=its-name-is-da-mina">其名为达·米纳</a>后，接<a href="https://yuphastemple.com/zh-hans/quests/?quest=flamma-smugglers">不能干涉的交易</a>，<a href="https://annasnotebook.net/map/#place=world-8098">梅拉库岭</a>打供货者交弗拉玛。10/15 前交，得乌兹钢 ×2、3,000G 和 30 名声。</p>
+        <p><b>两条线都要准备</b>　先查第一件「幻之虫珍珠」，第 10 章下层贫民窟接<a href="https://yuphastemple.com/zh-hans/quests/?quest=attack-of-the-huge-birds">巨鸟出现了！</a>，去<a href="https://annasnotebook.net/map/#place=world-9023">布隆提斯湖</a>打完回报。再在上层下参道接「其名为达·米纳」，交达·米纳武器或盾共 2 件。<a href="https://annasnotebook.net/map/#place=world-2051">黑烟谷达・米纳</a>武器店每件原价 4,000G。</p>
+      </article>
+    </div>
+    <div class="routes reports78">
+      <article><h3>名声 7、8 的优先顺序</h3>
+        <p>名声 7 去<a href="https://yuphastemple.com/zh-hans/quests/?quest=the-magic-of-the-theater">剧场接待员</a>，名声 8 去<a href="https://yuphastemple.com/zh-hans/quests/?quest=beauty-and-health-at-the-thermae">公共浴场接待员</a>，有对应的初访任务时各 +10。观剧和出演一周合计一次，优先补支援。</p>
+        <p>上级考试推荐 35 级，看合格率。女王枪 B 考卫士，莉利安箭 B 考狙击手，索绯雅白 B 考主教，再练白 A。</p>
+        <p>卡塔妮雅和亚历珊德拉先用天翼兵，枪 B、飞行 C 再考驭龙兵，首张优先给卡塔妮雅。托比亚斯斧 B、重装 E+、马术 D 后考铁甲骑兵。</p>
+      </article>
+      <article><h3>第 9 章提前留好</h3>
+        <p><span id="bowNote8">招努佐留普通铁弓 ×3。若用皮特鲁，名声 7、支援 3 后接委托，去艾基纳山取幻之津吉。</span></p>
+        <p>大刀尚未入队且准备招他，雀鳝合计留 12 条。入队后，战备库存只填剩下的 10 条。</p>
+        <p>若之前做完「幻之虫珍珠 2」，第 9 章完成<a href="https://yuphastemple.com/zh-hans/quests/?quest=another-challenge">天下无双的战帖 2</a>后看<a href="https://yuphastemple.com/zh-hans/quests/?quest=even-more-fabled-insect-pearls">幻之虫珍珠 3</a>。普通和大粒虫珍珠合计留 8 颗，第 10 章结束前交。</p>
+        <p>顺路缺白魔术指南书，中层广场门前接<a href="https://yuphastemple.com/zh-hans/quests/?quest=purloined-spellcasters-tools">失窃的咒术道具</a>，<a href="https://annasnotebook.net/map/#place=world-10023">秘奥祭坛</a>取回，9/16 前交，名声 +80。</p>
+      </article>
+    </div>
+    <div class="note" id="battle8"><strong>6/30 主战 · 8 人雾战与迷途之森</strong><p>女王存活，20 回合内打掉努佐两管血。三处送风装置各用一次，每次只驱雾当回合，之前没发现的敌人会混乱，趁机进攻。一路从西侧压，一路往南堵截。努佐初始在西北，会移动，先找人再合围。东南有法师，飞兵避开毒弓。战后先问波拿帕尔特，按蝴蝶数 <b>1 → 3 → 2 → 1 → 3</b> 过<a href="https://annasnotebook.net/map/#place=world-3022">迷途之森</a>。这是剧情走法。<a href="https://yuphastemple.com/zh-hans/quests/?quest=main-theodora-1-8-2">本章主线名声 +600</a>。</p></div>
+  </section>
   <details class="sheet refs" id="refs">
     <summary>资料来源与记录说明</summary>
     <p>路线顺序、建议返城日期和队员分配是规划建议。活动与支线先看游戏里的日历、任务记录和剩余回合。村镇、关隘和迷宫要按本线实际开通情况走。地区名和物品名用简体中文。地图链接指向非官方资料站，各地点可核对探索、派兵和路线差异。</p>
@@ -410,6 +545,24 @@
       <a href="https://chucco.com/fefw-fate-clash/">第 5 章派兵教学</a>
       <a href="https://chucco.com/fefw-treasure-hunting-incident/">第 6 章招兵教学</a>
       <a href="https://annasnotebook.net/mechanics/battalions/">派兵上限与相性</a>
+      <a href="https://www.gamersky.com/handbook/202609/2215308.shtml">共通委托与继承</a>
+      <a href="https://annasnotebook.net/videos/bili-BV1reHt6uEqR/">隐藏事件的道具店地标</a>
+      <a href="https://annasnotebook.net/guides/theodora-walkthrough/">女王线主战与到达条件</a>
+      <a href="https://yuphastemple.com/ja/?guide=search-locations">大潮与采集日期表</a>
+      <a href="https://yuphastemple.com/zh-hans/calendar/">节日与日历</a>
+      <a href="https://yuphastemple.com/zh-hans/?item=advanced-license">上级考试票证库存</a>
+      <a href="https://annasnotebook.net/mechanics/heroic-games/">观战时段与技能经验</a>
+      <a href="https://annasnotebook.net/mechanics/battalions/">采集上限与运输</a>
+      <a href="https://annasnotebook.net/quests/">帝都委托与交付位置</a>
+      <a href="https://annasnotebook.net/mechanics/world-map/">大回廊逾期规则</a>
+      <a href="https://annasnotebook.net/bonds/dining-theater/">剧场、用餐和浴场</a>
+      <a href="https://yuphastemple.com/zh-hans/?item=iron-bow">换弓、普通弓库存</a>
+      <a href="https://gamewith.jp/fefw/577385">第 7 章任务地点</a>
+      <a href="https://gamewith.jp/fefw/577541">第 8 章任务地点</a>
+      <a href="https://gamewith.jp/fefw/579524">密信两条路线</a>
+      <a href="https://chucco.com/fefw-voice-from-dark-place/">白银骑士团实战</a>
+      <a href="https://chucco.com/fefw-visit-toroia/">大回廊与迷途之森实战</a>
+      <a href="https://note.com/yaoya_neko/n/n8a4e9ed94bb2">第三条路线的日历</a>
       <a href="https://annasnotebook.net/mechanics/renown/">名声与通关门槛</a>
       <a href="https://gamewith.jp/fefw/579266">隐藏事件条件</a>
       <a href="https://annasnotebook.net/mechanics/free-time/">周次、折扣与占卜</a>

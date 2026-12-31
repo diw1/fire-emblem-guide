@@ -5,11 +5,11 @@ import assert from 'node:assert/strict';
 import {chapters,dates,stamp,parseDate,chapterAt,weekday,week,people,orders,events,
   milestones,candidates,dueEvents,period,teamModes,teamFor,teamMilestones} from '../dist/theodora/route.mjs';
 
-import {materials,adviceFor,dispatchLimit,recruitRank,xpAt,deadlineTasks} from '../dist/theodora/field.mjs';
+import {materials,adviceFor,dispatchLimit,recruitRank,xpAt,deadlineTasks,chapterForecast} from '../dist/theodora/field.mjs';
 const root = fileURLToPath(new URL('../dist/', import.meta.url));
 const dir='theodora/';
 const files=['.nojekyll','icon.svg','index.html','styles.css','theodora'];
-const queen=['Theodora-field.pdf','supply.html','supply.mjs','supply.css','field.mjs','Theodora-14.pdf','app.mjs','guide.html','index.html','insignia.svg','plan.css','route.mjs'];
+const queen=['Theodora-78.pdf','Theodora-field.pdf','supply.html','supply.mjs','supply.css','field.mjs','Theodora-14.pdf','app.mjs','guide.html','index.html','insignia.svg','plan.css','route.mjs'];
 assert.deepEqual((await readdir(root)).sort(),files.sort(),'Unexpected publishing artifact');
 assert.deepEqual((await readdir(path.join(root,dir))).sort(),queen.sort(),'Check contents of the queen guide');
 const assets=new Set([...files,...queen.map(f=>dir+f)]);
@@ -149,9 +149,45 @@ assert.deepEqual(adviceFor(5,{a5:true},{},2).send.map(m=>m.key),['b5','b6']);
 assert.deepEqual(adviceFor(5,{a5:true},{b5:20},2).ready.map(m=>m.key),['b5']);
 assert.deepEqual(adviceFor(5,{a5:true},{b5:12},2).current.map(m=>m.missing),[8]);
 assert.equal(adviceFor(12,Object.fromEntries(materials.map(m=>[m.key,true])),{},12).send.length,0);
+// Theodora, chapters 7 and 8. Keep the Sunday and chapter-boundary gift resets distinct.
+for(const [from,to] of [[420,421],[421,422],[528,601],[602,603]])assert.notEqual(period(from),period(to));
+assert.equal(period(601),period(602));
+for(const [d,skill] of [[507,'箭术 +15、重装术 +10'],[615,'斧术 +25、马术 +20']]){
+  const matches=events.filter(e=>e.key==='stand'+d);
+  assert.equal(matches.length,1);
+  assert.equal(matches[0].start,d);
+  assert.equal(matches[0].end,d);
+  assert(matches[0].text.includes(skill)&&matches[0].note==='12:00–17:59');
+}
+assert.deepEqual(events.filter(e=>e.key.startsWith('feast')).map(e=>e.start),[424,511,517,614,617]);
+assert.deepEqual(events.filter(e=>e.key.startsWith('tide')).map(e=>e.start),[421,506,520,604,619]);
+for(const n of [421,422,429,504,506,507,513,520,527,528,601,603,604,610,614,615,617,619,624,629,630])
+  assert(milestones.some(m=>m[0]===n));
+assert(milestones.every(([day],i)=>!i||milestones[i-1][0]<day));
+assert.equal(candidates(528,{},6).some(p=>p.id===11),false);
+assert(candidates(601,{},6).some(p=>p.id===11&&p.canFame&&p.canBond));
+assert(candidates(421,{g13:true},6,{13:2}).some(p=>p.id===13&&p.canFame&&p.canBond));
+assert(candidates(421,{},7,{8:3}).some(p=>p.id===8&&p.canFame&&p.canBond));
+for(const id of ['c7','c8','battle7','battle8','port7','statues','letter','go78','fieldPDF','projection78'])assert(field.ids.includes(id));
+assert(plan.ids.includes('choice78')&&plan.ids.includes('quick78'));
+for(const snippet of ['恶徒的袭击','5/7 中午','6/15 中午','观月岭','1 → 3 → 2 → 1 → 3','未送达的密信','为了帝国的安全','阳炎的勋章','幻之虫珍珠','第 7、8 章 PDF'])
+  assert(field.html.includes(snippet),'Missing '+snippet);
+assert.deepEqual(adviceFor(7,{},{},6).send.map(m=>m.key),['a7','b7','b8']);
+assert.deepEqual(adviceFor(7,{},{},7).send.map(m=>m.key),['a7','b7','b8','a8']);
+assert.deepEqual(adviceFor(7,{a7:true},{},6).send.map(m=>m.key),['b7','b8','a8']);
+assert.deepEqual(adviceFor(8,{},{},7).send.map(m=>m.key),['a8','b8','a9','b9']);
+assert.deepEqual(adviceFor(8,{a8:true},{b8:35},7).send.slice(0,2).map(m=>m.key),['a9','b9']);
+assert.match(chapterForecast(7,6,{},640),/交完战备到名声 7/);
+assert.match(chapterForecast(7,6,{},641),/交完战备到名声 6（再差 1）.*过关到名声 7/);
+assert.match(chapterForecast(7,6,{a7:true},1000),/过关到名声 6（再差 80）/);
+assert.match(chapterForecast(8,7,{},100),/过关到名声 9/);
+assert.match(chapterForecast(8,12,{},''),/名声已满/);
+const sheet78=await readFile(path.join(root,dir,'Theodora-78.pdf'));
+assert(sheet78.subarray(0,5).toString()==='%PDF-'&&sheet78.length>100000);
+assert.equal((sheet78.toString('latin1').match(/\/Subtype \/Widget\b/g)||[]).length,53);
 const companion=await readFile(path.join(root,dir,'Theodora-field.pdf'));
 assert(companion.subarray(0,5).toString()==='%PDF-' && companion.length>100000);
 const pdf=await readFile(path.join(root,dir,'Theodora-14.pdf'));
 assert(pdf.subarray(0,5).toString()==='%PDF-' && pdf.length>200000);
 assert((await load(dir+'plan.css')).includes('url(./insignia.svg)'));
-console.log('PASS',docs.size,'pages,',checked,'links/assets,',dates.length,'time selections, 4 lineups of 14, 14 supplies, 29 towns, 2 PDFs, event & support rules.');
+console.log('PASS',docs.size,'pages,',checked,'links/assets,',dates.length,'time selections, 4 lineups of 14, 14 supplies, 29 towns, 3 PDFs, event & support rules.');

@@ -59,11 +59,13 @@
       <div><strong id="briefTitle"></strong><p id="briefText"></p></div>
       <a id="briefGo" href="./supply.html">派兵与路线 →</a>
     </div>
+    <nav id="quick78" aria-label="双章速查" hidden></nav>
     <div class="cols">
       <div class="actions" id="actions">
         <div class="heading"><div><span id="dayno"></span><h2 id="daytitle" aria-live="polite"></h2></div><button type="button" class="quiet" id="trim" aria-pressed="false">隐藏已办</button></div>
         <p id="opening"></p>
         <div id="topics"></div>
+        <section id="choice78" class="step letter-choice" hidden></section>
         <p class="jump"><a href="#calendar">查看全部日期 ↓</a><button id="advance" class="nextEvent"></button></p>
       </div>
       <aside aria-label="队伍与近期安排">
@@ -114,6 +116,7 @@
   <section class="sheet" id="calendar">
     <div class="headrow"><h2>全路线时间表</h2><a href="#top">回到选日 ↑</a></div>
     <p>点日期切换到当天。招募章节是建议，名声和支援达标即可提前办。日期跳过的部分没有自由行动。</p>
+    <p class="micro">第 7、8 章　<a href="./supply.html?chapter=7&amp;fame=6#c7">派兵和支线地图</a>　<a href="./Theodora-78.pdf" download>下载双章勾选表 ↓</a></p>
     <ol class="timeline" id="timeline">
       <li data-day="1"><a href="?date=ch1"><time>第 1 章</time><span>开局三人，先探索宫殿</span></a></li>
       <li data-day="2"><a href="?date=ch2"><time>第 2 章</time><span>抢回避阵，保护后排，击败达洋</span></a></li>
@@ -135,10 +138,30 @@
       <li data-day="416"><a href="?date=04-16"><time>4/16</time><span>卡塔妮雅生日，留一次周礼</span></a></li>
       <li data-day="419"><a href="?date=04-19"><time>4/19</time><span>建议今天前交完第三线支线，检查魂之结晶和大粒虫珍珠</span></a></li>
       <li data-day="420"><a href="?date=04-20"><time>4/20</time><span>按任务倒计时开战，战备可留到下章</span></a></li>
-      <li data-day="421"><a href="?date=04-21"><time>4/21–5/28</time><span>给哪吒交肉，换第二把铁弓</span></a></li>
-      <li data-day="507"><a href="?date=05-07"><time>5/7 中午</time><span>斗技场观战，补弓术、重装术经验</span></a></li>
-      <li data-day="601"><a href="?date=06-01"><time>6/1–6/30</time><span>收两名飞兵，换第三把铁弓</span></a></li>
-      <li data-day="615"><a href="?date=06-15"><time>6/15 中午</time><span>斗技场观战，补斧术、马术经验</span></a></li>
+      <li data-day="421"><a href="?date=04-21"><time>4/21 周六</time><span>看贫民窟闪圈，给哪吒交肉，换第二把铁弓，大潮顺访东桥</span></a></li>
+      <li data-day="422"><a href="?date=04-22"><time>4/22 周日</time><span>换章后马上又刷新，补支援再往东南收果、鱼</span></a></li>
+      <li data-day="424"><a href="?date=04-24"><time>4/24</time><span>史米尔诺斯的魔道祭，训练和聚餐半价</span></a></li>
+      <li data-day="429"><a href="?date=04-29"><time>4/29 周日</time><span>先交土壤调查，再跑留赞堡垒，沿途往南收泥鳅</span></a></li>
+      <li data-day="504"><a href="?date=05-04"><time>5/4</time><span>大刀生日可送点心，跑西北打沙虫要留回城时间</span></a></li>
+      <li data-day="506"><a href="?date=05-06"><time>5/6 周日</time><span>大潮和植物加成，顺路采完回帝都，明天中午观战</span></a></li>
+      <li data-day="507"><a href="?date=05-07"><time>5/7 中午</time><span>12:00 大斗技场观战，全员箭术 +15、重装术 +10</span></a></li>
+      <li data-day="511"><a href="?date=05-11"><time>5/11</time><span>卡拉的艺术祭，先训练再聚餐</span></a></li>
+      <li data-day="513"><a href="?date=05-13"><time>5/13 周日</time><span>交约帕和战帖，接奇石委托，乌拉诺矿换风弓</span></a></li>
+      <li data-day="517"><a href="?date=05-17"><time>5/17</time><span>金乌的休息日，半价补练，核对飞兵礼物</span></a></li>
+      <li data-day="520"><a href="?date=05-20"><time>5/20 周日</time><span>先补到期的支线，再趁大潮收硬鱼和拉冬泥鳅</span></a></li>
+      <li data-day="527"><a href="?date=05-27"><time>5/27 周日</time><span>建议完成港口回报，检查四项到期支线和六人装备</span></a></li>
+      <li data-day="528"><a href="?date=05-28"><time>5/28 中午</time><span>12:00 前办完自由行动，打掉三个牧师再集火</span></a></li>
+      <li data-day="601"><a href="?date=06-01"><time>6/1 周五</time><span>招亚历珊德拉，换第三把铁弓，先接巨兽和潮虫</span></a></li>
+      <li data-day="603"><a href="?date=06-03"><time>6/3 周日</time><span>西南打巨兽，同趟到大回廊，看任务栏是否打勾</span></a></li>
+      <li data-day="604"><a href="?date=06-04"><time>6/4 周一</time><span>大潮和植物加成，先查主线到达标记，顺路收鱼或洛卡</span></a></li>
+      <li data-day="610"><a href="?date=06-10"><time>6/10 周日</time><span>东北打潮虫，回报两项再交鱼酱，接密信</span></a></li>
+      <li data-day="614"><a href="?date=06-14"><time>6/14</time><span>芙托娜的命运祭，训练聚餐半价，明天观战</span></a></li>
+      <li data-day="615"><a href="?date=06-15"><time>6/15 中午</time><span>12:00 大斗技场观战，全员斧术 +25、马术 +20</span></a></li>
+      <li data-day="617"><a href="?date=06-17"><time>6/17 周日</time><span>金乌的休息日，去无人仓库前先接任务，密信二选一</span></a></li>
+      <li data-day="619"><a href="?date=06-19"><time>6/19 周二</time><span>大潮顺路亲自钓鱼，北上佐托湖备下章的雀鳝</span></a></li>
+      <li data-day="624"><a href="?date=06-24"><time>6/24 周日</time><span>清点三把普通铁弓，备解毒剂、洛卡与雀鳝</span></a></li>
+      <li data-day="629"><a href="?date=06-29"><time>6/29</time><span>建议今天复查大回廊到达标记，召回出击用军团兵</span></a></li>
+      <li data-day="630"><a href="?date=06-30"><time>6/30</time><span>20 回合雾战，分次开装置，战后数蝴蝶 1、3、2、1、3</span></a></li>
       <li data-day="701"><a href="?date=07-01"><time>7/1–7/31</time><span>努佐收铁弓，班迪兹等名声 8</span></a></li>
       <li data-day="709"><a href="?date=07-09"><time>7/9 中午</time><span>斗技场观战，补剑术、弓术经验</span></a></li>
       <li data-day="710"><a href="?date=07-10"><time>7/10 中午</time><span>斗技场观战，补斧术、格斗术经验</span></a></li>
