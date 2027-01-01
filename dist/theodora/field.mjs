@@ -28,9 +28,9 @@ const sites = [
   ['b10',350,'鲁贝斯之森','rubess-forest',99,'死将之塚','fallen-generals-barrows',90,
     '森林在帝都西南，99% 指迷宫派兵。追「原初的结晶」时可在梅利亚斯的死将之塚顺手采。','派兵','探索'],
   ['a11',350,'帕恩朵拉鱼巢','pandora-shoal',50,'庞加湾','pasha-bay',25,
-    '从北边的帕恩朵拉港都出海。在庞加湾收硬鱼时先留里尔鱼。第 10 章若想借船给人，先办海上采集。'],
+    '帝都东北的帕恩朵拉港都，市场每章 10 条，每条 50G。出港往北到鱼巢，探索或派兵。在第 10 章借出船前收齐。'],
   ['b11',350,'挪亚洞窟','nowahs-cave',70,'星珊瑚之海','montastraea-sea',95,
-    '帝都东南的挪亚洞窟派兵有 70%，自己挖为 30%。在里尔海可就近转星珊瑚之海，没船就走陆路。','派兵','探索']
+    '帝都东南的挪亚洞窟派兵有 70%，自己挖为 30%。若已出海，在里尔海找星珊瑚之海 95%，或到露西尔海的海底洞窟 97%。','派兵','探索']
 ];
 export const materials=sites.map(([key,renown,first,loc1,rate1,other,loc2,rate2,tip,mode1='探索',mode2=mode1])=>{
   const ch=Number(key.slice(1)), start=chapters[ch-1].start;
@@ -62,21 +62,43 @@ export const plans={
 export function remaining(list,checked,stock){
   return list.filter(m=>!checked[m.key]).map(m=>({...m,missing:Math.max(0,m.qty-(Number(stock[m.key])||0))}));
 }
+// Quantity is reserved for the quest. Only a report in the game earns renown.
+export function covered(ch,checked,stock){
+  const jobs=materials.filter(m=>m.ch===ch);
+  return jobs.length>0 && jobs.every(m=>checked[m.key]||Number(stock[m.key])>=m.qty);
+}
+export function reserveChapter(ch,checked,stock){
+  const next={...stock};
+  for(const m of materials){
+    if(m.ch===ch&&!checked[m.key]&&!(Number(next[m.key])>=m.qty))next[m.key]=m.qty;
+  }
+  return next;
+}
+export const dispatchTips={
+  a10:'西边 95% · 托巴霖村市场 30G／份，每章最多 10 份',
+  b10:'西南派兵 99% · 自采 49%，东北虫穴也能补',
+  a11:'帝都东北到帕恩朵拉港都，500G 买 10 条，再出港向北补鱼（50%）',
+  b11:'帝都东南，派兵 70% · 自采 30%，出海可选星珊瑚之海 95%'
+};
 export function adviceFor(ch,checked,stock,rank){
   const current=remaining(materials.filter(m=>m.ch<=ch),checked,stock);
-  const next=remaining(materials.filter(m=>m.ch>ch && m.ch<=ch+(ch===8&&rank>=9?3:2)),checked,stock);
+  // Once chapter 9 is covered, the two freed crews can start chapter 11.
+  const ahead=ch===8||ch===9;
+  const horizon=ch===8?11:ch+2;
+  const next=remaining(materials.filter(m=>m.ch>ch && m.ch<=horizon),checked,stock);
   const due=current.filter(m=>m.missing>0).sort((a,b)=>b.ch-a.ch||b.renown-a.renown);
   if(ch===5)next.sort((a,b)=>a.ch-b.ch||Number(b.key==='b6')-Number(a.key==='b6'));
-  // Old unchecked tasks can predate the player's first visit. Prioritize these two chapters.
+  // Older unchecked jobs may predate this save. Keep them in the ledger.
   if(ch===7)next.sort((a,b)=>a.ch-b.ch||Number(b.key==='b8')-Number(a.key==='b8'));
   const upcoming=next.filter(m=>m.missing>0);
-  const targets=[8,9].includes(ch)
-    ?[...due.filter(m=>m.ch===ch),...upcoming,...due.filter(m=>m.ch<ch)]
+  const targets=ahead
+    ?[...due.filter(m=>m.ch===ch),...upcoming]
     :ch===7
     ?[...due.filter(m=>m.ch===ch),...upcoming.filter(m=>m.ch===ch+1),
       ...due.filter(m=>m.ch<ch),...upcoming.filter(m=>m.ch>ch+1)]
     :[...due,...upcoming];
-  return {current,ready:current.filter(m=>m.missing===0),next,send:targets.slice(0,dispatchLimit(rank))};
+  return {current,ready:current.filter(m=>m.missing===0),next,
+    reserved:next.filter(m=>m.missing===0),send:targets.slice(0,dispatchLimit(rank))};
 }
 
 // The displayed gap is the player's live balance. Only count unreported jobs from

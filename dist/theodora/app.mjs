@@ -2,7 +2,7 @@ import { chapters, supplies, rounds, orders, quests, dates, teamModes, teamFor, 
   stamp, parseDate, chapterAt, isDay, md, dayLabel, week, weekday, dayNo, period,
   dueEvents, candidates } from './route.mjs';
 
-import {materials,deadlineTasks,dispatchLimit,fieldStore} from './field.mjs';
+import {materials,deadlineTasks,dispatchLimit,fieldStore,covered,reserveChapter,adviceFor,dispatchTips} from './field.mjs';
 
 const $ = id=>document.getElementById(id);
 const guideKey='fefw.theodora.hard.14.v1', daysKey='fefw.theodora.days.v1';
@@ -23,6 +23,7 @@ function readParty(){
 let saved=readParty();
 let progress=read(daysKey) ?? {};
 let stock=read(fieldStore)?.stock||{};
+const supplied9=()=>covered(9,saved,stock);
 function materialStatus(m){
   if(done(m.key)||stock[m.key]==null)return '';
   const missing=Math.max(0,m.qty-(Number(stock[m.key])||0));
@@ -38,6 +39,14 @@ const catchUp=query.get('done')==='a8,b8,u8,u11' && chapterAt(fromURL)?.id===8;
 if(catchUp){
   for(const key of ['a8','b8','u8','g8','u11','g11'])saved[key]=true;
   progress.bond8=Math.max(Number(progress.bond8)||1,3);
+}
+// Apply the stock preset once per save. Keep later edits and actual hand-ins.
+if(catchUp&&query.get('ready')==='9'&&!progress.stock9Applied){
+  stock=reserveChapter(9,saved,stock);
+  try{
+    localStorage.setItem(fieldStore,JSON.stringify({...read(fieldStore),stock}));
+    progress.stock9Applied=true;
+  }catch{local=false;}
 }
 const qFame=catchUp?Math.max(Number(progress.fame)||0,8):Number(query.get('fame'));
 if(Number.isInteger(qFame) && qFame>=1 && qFame<=12)progress.fame=qFame;
@@ -176,8 +185,19 @@ function choose(day,top=false){
     $('chapter').focus({preventScroll:true});
   }
 }
+function stockMilestone([day,label,text]){
+  if(day===601&&done('u8')&&done('u11'))text='双飞已入队，查上级票、接巨兽和潮虫，先到大回廊';
+  if(day===604&&done('a8')&&done('b8'))text='硬鱼和泥鳅已交，趁大潮补狗鱼或去西北备洛卡';
+  if(supplied9()){
+    if(day===604)text='大潮和植物加成，先看大回廊到达标记。'+(done('cleanseTrade')?'顺路采集即可':'缺狗鱼再去拉冬湖');
+    if(day===619)text='人在西北先取密信、买净化剑。鱼和矿石只在顺路时补';
+    if(day===624)text=(team.useBow||done('u9')?'':'给努佐留普通铁弓 3 把、鱼酱 1 份。')+'检查上级考试和解毒剂';
+    if(day===718)text='鱼、矿石有加成，顺路查里尔鱼和海星石。有空去迷途之森拿宝珠';
+  }
+  return [day,label,text];
+}
 function nextSteps(){
-  const steps=milestones.filter(([day])=>day>d);
+  const steps=milestones.filter(([day])=>day>d).map(stockMilestone);
   if(chapter.id>=5 && chapter.id<=12){
     const more=bondIds.filter(id=>byId[id].first<=chapter.id && !done('u'+id) && (!done('g'+id) || support()[id]<byId[id].bond));
     if(more.length){
@@ -210,11 +230,7 @@ function renderTeam(){
   $('teamNote').textContent=note+(team.useBow?' 皮特鲁替努佐，免留铁弓。':done('u9')?chapter.id===9?' 努佐已入队，可与莉利安同上双弓。':' 努佐已入队，和莉利安轮换。':chapter.id>=9?' 努佐可邀。送鱼酱，交普通铁弓 ×3。':' 莉利安继续主弓，努佐第 9 章再收。');
   for(const li of $('timeline').children){
     const item=milestones.find(m=>m[0]===Number(li.dataset.day));
-    if(item){
-      const caption=item[0]===601&&done('u8')&&done('u11')?'双飞已入队，查上级票、接巨兽和潮虫，先到大回廊':
-        item[0]===604&&done('a8')&&done('b8')?'硬鱼和泥鳅已交，趁大潮补狗鱼或去西北备洛卡':item[2];
-      li.querySelector('span').textContent=caption;
-    }
+    if(item)li.querySelector('span').textContent=stockMilestone(item)[2];
   }
 }
 function updateAddress(){
@@ -303,7 +319,7 @@ function selectors(){
   if(team.useBow && c===6)$('daytitle').textContent='招西洛可，备皮特鲁';
   if(c===9){
     plan=julyPlan();
-    $('daytitle').textContent=d===709?'今天看预赛，明天再来':d===710?'中午看特别对决':
+    $('daytitle').textContent=d===701&&supplied9()&&(!done('a9')||!done('b9'))?'先交战备，再往西到费扎恩关':d===709?'今天看预赛，明天再来':d===710?'中午看特别对决':
       !done('gate9')?'先到费扎恩关，看到勾再走':d>=729?'回报后进双通道，红门前拿箱':
       d>=722?'先交七月到期任务':d>=715?'打战帖，查虫珍珠':d>710?'清北线，回报再接任务':d>=707?'回帝都连看两场':'备沙漠黍，回城交涉';
   }
@@ -314,7 +330,7 @@ function selectors(){
     plan=weeklyPlan();
     $('daytitle').textContent=c===7?
       d===507?'中午看预赛':d>=525?'回城交支线，准备白银骑士团战':!done('alley')?'先见亚历珊德拉，再去贫民窟':d<=506?'备战第七章，补哪吒支援':'交港口任务，备下章的鱼':
-      d===615?'中午看预赛':d>=627?'大回廊雾战与迷途之森':!done('fog')?(done('u11')?'先去大回廊，确认到达':'收飞兵，先到大回廊'):d>=620&&d<624&&!done('osiris8')?'西北取信，顺路买净化剑':!progress.letter78?'跑完鱼酱任务，再决定密信交给谁':'准备雾战和第九章战备';
+      d===615?'中午看预赛':d>=627?'大回廊雾战与迷途之森':!done('fog')?(done('u11')?'先去大回廊，确认到达':'收飞兵，先到大回廊'):d>=620&&d<624&&!done('osiris8')?'西北取信，顺路买净化剑':!progress.letter78?'跑完鱼酱任务，再决定密信交给谁':supplied9()?'准备雾战，核对出战队':'准备雾战和第九章战备';
   }
   $('opening').textContent=plan;
   $('trim').textContent=progress.trim?'显示已办':'隐藏已办';
@@ -382,7 +398,11 @@ function julyPlan(){
   if(d===710&&!done('stand710'))return '12:00 看「白发鬼对死亡宣告者」。错过昨天也能看今天的，看完再向北出发。';
   if(d>=729)return '最后一轮。复查费扎恩关 ✓，先交风弓和密信两条任务链，再练兵送礼。建议 7/30 回报完，7/31 中午截止。';
   if(d===707||d===708)return '优先回帝都。7/9、7/10 连续两天 12:00 在大斗技场前选「观战」。先交战备，再训练和聚餐。';
-  if(d===701)return (team.useBow?'皮特鲁与莉利安轮换。':done('u9')?'努佐已加入，练箭术和马术。':'先给努佐鱼酱，交 3 把普通铁弓。')+'交洛卡和雀鳝，办完送礼、观剧，再往西到费扎恩关。';
+  if(d===701){
+    const left=materials.filter(m=>m.ch===9&&!done(m.key));
+    const delivery=left.length?'去帝都上层找波拿帕尔特交'+left.map(m=>m.name+' ×'+m.qty).join('、')+'。':'战备已交。';
+    return delivery+(team.useBow?'皮特鲁与莉利安轮换。':done('u9')?'努佐已加入，练箭术和马术。':'给努佐鱼酱，交 3 把普通铁弓。')+'办完送礼、观剧，再往西到费扎恩关。';
+  }
   if(!done('gate9'))return '先查「前往昆仑之乡」进度。帝都向西，经凯恩关、索鲁特北关到焚草沙丘以西的费扎恩关。到过即可离开，先别启动主线。';
   if(d<707)return '任务已打勾。西边焚草沙丘备沙漠黍，托巴霖村可补 10 份。净化剑在西北另一条路，建议 7/8 前回城。';
   if(d<715)return '先看 7/31 到期清单。交过战帖 1，去中层广场接战帖 2，北上达玛先海岬。买拉朗可顺访帕恩朵拉港都。';
@@ -417,12 +437,13 @@ function weeklyPlan(){
     (team.useBow?'下层接巨兽、潮虫。':'下层接巨兽、潮虫，查普通铁弓。')+
     (done('cleanseTrade')?'':'拉冬狗鱼留 3 条换净化剑。')+'本轮城内活动先做，6/3 又刷新。';
   if(!done('fog'))return '第一趟先到帝都西南，观月岭打巨兽，再到托利托帕特尔大回廊。看主线目的地打勾后再离开。';
-  if(d<610&&both)return '本章战备已交。回城报告巨兽，再去东北虫穴清潮虫。西北路上开始收洛卡和雀鳝。';
+  if(d<610&&both)return '本章战备已交。回城报告巨兽，再去东北虫穴清潮虫。'+(supplied9()?'提前派队备第 10、11 章。':'西北路上开始收洛卡和雀鳝。');
   if(d<610)return '大回廊已经到过。拉冬湖同时收泥鳅和狗鱼，顺路在莱伊·欧港买缺的鱼酱，出海补硬鱼。回城报告巨兽任务。';
   if(d<617)return '东北虫穴打潮虫，巨兽、潮虫两项都回报。中层旅舍交鱼酱 ×5，再接密信。6/14 留在帝都。';
   if(d>=620&&d<624&&!done('osiris8'))return '还在西北就经贝尼拉关去马恩城郭找喜欢占卜的男性，向西到欧西利斯村买净化剑。六月、七月各能买一把，单价 3,000G。';
-  if(d<624&&both&&progress.letter78)return '密信和战备已交。优先让两名飞兵练枪术和飞行，转派四队备下两章，出战前收回军团兵。';
+  if(d<624&&both&&progress.letter78)return '密信和战备已交。优先让两名飞兵练枪术和飞行，按库存重新派队，出战前收回军团兵。';
   if(d<624)return progress.letter78?'密信已交，检查硬鱼与泥鳅。第 9 章先备西北两项。':'密信任务接到手再去西北无人仓库。先查「幻之虫珍珠」第一件，回城交给一方，建议留档，另一路会关闭。';
+  if(both&&supplied9())return '最后一轮周活动。第 9 章两项已备齐，留到 7/1。清点解毒剂，召回出战队。6/30 雾战限 20 回合。';
   return '最后一轮周活动。备好洛卡 35 和柯夏鲁雀鳝 10，清点解毒剂。6/30 雾战限 20 回合。';
 }
 function midAlerts(){
@@ -585,7 +606,13 @@ function calendarTasks(){
       if(item.key==='stands')alertLine('中午 12:00 先观战','去帝都斗技场柜台，别直接推进到 18:00。全员枪术经验 +15、马术经验 +10。','critical');
       if(item.end===d && !late && (item.key.startsWith('stand') && item.key!=='stands' && ![507,615,709,710].includes(d)))alertLine('今天到期',item.title+'。'+item.note+'。');
     }
-    const tip=item.key==='tide604'&&done('a8')&&done('b8')?
+    const prepDone=done('a8')&&done('b8')&&supplied9();
+    const tip=prepDone&&item.key==='tide604'?
+      (done('cleanseTrade')?'已换净化剑。':'缺拉冬狗鱼再去拉冬湖，留 3 条换净化剑。')+'先确认大回廊到达，今天不用绕去西北采洛卡。':
+      prepDone&&['tide619','tide718'].includes(item.key)?
+      '顺路去帕恩朵拉鱼巢补里尔鱼，或去挪亚洞窟补海星石。亲自探索一次共 10 件，混合点看实际收获。人在西北就先办密信、净化剑。':
+      prepDone&&item.key==='tide704'?'先确认到达费扎恩关，缺沙漠黍可去焚草沙丘亲采。里尔鱼没够再顺路出海。':
+      item.key==='tide604'&&done('a8')&&done('b8')?
       '硬鱼和泥鳅已交。'+(done('cleanseTrade')?'':'若缺拉冬狗鱼，拉冬湖有 20%。')+'西北贝拉托利之谷探索洛卡，一次合计 10 件。':
       item.key==='tide619'&&done('a8')&&done('b8')?'西北取信时到佐托湖补雀鳝，备齐后去马恩城郭问欧西利斯村。':item.text;
     (late?last:special).push(row(item.key,item.title,tip,item.note,late?'delay':'event'));
@@ -752,24 +779,25 @@ function battlePrep(){
   const id=chapter.id;
   if(!supplies[id])return;
   const todo=materials.filter(m=>m.ch===id).map(m=>row(m.key,'交付 '+m.name+' ×'+m.qty,
+    materialStatus(m)==='备齐待交'?'备齐待交。去帝都上层找波拿帕尔特，报告后再打勾。':
     (materialStatus(m)?materialStatus(m)+'。':'')+m.first+'（'+m.mode1+' '+m.rate1+'%）或'+m.other+'（'+m.mode2+' '+m.rate2+'%）。'+m.tip,
     '名声 +'+m.renown));
   let tip=supplies[id][2];
   if(team.useBow&&id===5)tip='先核对教学菱花。已选皮特鲁，不需要为努佐多收 18 朵。';
   if(id===8&&done('a8')&&done('b8'))tip='本章已交完，640 点已计入现有名声。第 8 章主战再加 600，够升级就开下一档。';
   else if(id===8)tip='两项共 +640，主战另 +600。硬鱼、泥鳅够了，就调队到贝拉托利之谷收洛卡 35、佐托湖收雀鳝 10。';
-  if(id===9)tip='两项共 +670，主战另 +700。收齐转焚草沙丘收沙漠黍 35、鲁贝斯之森派兵收毒石 35。';
+  if(id===9)tip='两项共 +670，主战另 +700。'+(supplied9()?'按库存派队，先备第 10 章的沙漠黍和毒石，再备里尔鱼和海星石。':'收齐转焚草沙丘收沙漠黍 35、鲁贝斯之森派兵收毒石 35。');
   if(team.useAxe&&[5,6,7,8,9].includes(id)&&!done('u15'))tip+=' 招大刀另留 2 条雀鳝，与第 9 章的 10 条分开。';
   section('本章战备',todo,'每项 5,500G，可以跨章交。'+tip,fieldUrl('stock'));
   if(id===8&&done('a8')&&done('b8')){
-    const next=materials.filter(m=>m.ch===9||m.ch===10).filter(m=>!done(m.key));
-    const jobs=next.map(m=>row('prep8-'+m.key,m.first+' · '+m.name+' ×'+m.qty,
-      (materialStatus(m)?materialStatus(m)+'。':'')+m.mode1+' '+m.rate1+'%。'+
-      (m.key==='b9'&&team.useAxe&&!done('u15')?'大刀另留 2 条，先扣再填库存。':
-       m.key==='a10'?'还没走到西边，留到七月去费扎恩关时收。':
-       m.key==='b10'?'自己采为 49%，优先派兵。':m.tip),
+    const next=adviceFor(id,saved,stock,fame()||7).send;
+    const jobs=next.map(m=>row('prep8-'+m.key,m.first+' · '+m.name+' 还缺 '+m.missing,
+      dispatchTips[m.key]||m.mode1+' '+m.rate1+'%。'+
+        (m.key==='b9'&&team.useAxe&&!done('u15')?'大刀另留 2 条，先扣再填库存。':m.tip),
       '备第 '+m.ch+' 章'));
-    section('提前派兵 · 满载就收回重派',jobs,'此处只记已安排，下章实际交付再勾战备。按已开通的点先派，库存填在详情页。',fieldUrl('order'));
+    section('提前派兵 · 满载就收回重派',jobs,
+      (supplied9()?'第 9 章两项已备齐，7/1 再交。沙丘未开就等七月西行。':'')+
+      '勾选只记已派队。在详情页填库存，够数就会换点。',fieldUrl('order'));
   }
 }
 function fieldUrl(anchor=''){
@@ -810,9 +838,11 @@ function notices(){
       (left.length?left.map(m=>m.name+(materialStatus(m)?' '+materialStatus(m):' ×'+m.qty)).join('、'):'本章战备已交');
     $('briefText').textContent=extra+(fame()===6?(done('u8')?'名声 7 开第 4 队，招募最高 C 阶。':'名声 7 开第 4 队，卡塔妮雅支援 3 就能邀。'):fame()===7?'名声 8 可考上级，优先练女王、莉利安和索绯雅。':fame()===8?'先查王都美盖拉的上级票。名声 9 开第 5 队。':fame()>=9?(done('u10')?'支援够了就把活动留给主力。':'奥琳琵娅支援 3 可接三趟委托。'):'先收本章材料，再给下章备货。');
     if(c===8&&done('a8')&&done('b8')){
-      const need=materials.filter(m=>[9,10].includes(m.ch)&&!done(m.key)&&materialStatus(m)!=='备齐待交');
+      const need=adviceFor(c,saved,stock,fame()||7).send;
       const wings=done('u8')&&done('u11')?'双天翼兵已入队，练枪 B、飞行 C。':extra;
-      $('briefText').textContent=wings+(need.length?'先备 '+need.map(m=>m.name+' '+m.qty).join('、')+'。':'后两章材料已齐。')+(fame()===8?'距名声 9 若还差 600 以内，本章主战就够。':'');
+      $('briefText').textContent=(supplied9()?'洛卡 35、柯夏鲁雀鳝 10 已备齐，7/1 去帝都上层找波拿帕尔特。':'')+
+        (need.length?'按库存还缺 '+need.map(m=>m.name+' '+m.missing).join('、')+'。':'第 9 至 11 章都已备齐，可收队。')+
+        wings+(fame()===8?'距名声 9 若还差 600 以内，本章主战就够。':'');
     }
     $('briefGo').href=fieldUrl('c'+c);
     $('briefGo').textContent='第 '+c+' 章路线和地图 →';

@@ -1,5 +1,5 @@
 import {chapters,dates,chapterAt,parseDate,stamp,md,teamModes,teamFor} from './route.mjs';
-import {materials,dispatchLimit,recruitRank,fieldStore,plans,adviceFor,xpAt,chapterForecast} from './field.mjs';
+import {materials,dispatchLimit,recruitRank,fieldStore,plans,adviceFor,xpAt,chapterForecast,covered,dispatchTips} from './field.mjs';
 
 const $=id=>document.getElementById(id);
 const all=q=>Array.from(document.querySelectorAll(q));
@@ -50,6 +50,13 @@ function firstUnmet(c){
   if(!saved.u8)return '卡塔妮雅名声 7、支援 3，达标就试邀。';
   return '';
 }
+const harvestAdvice={
+  604:['大潮、暗夜的蓄积日','先查大回廊到达标记。还缺换剑用的拉冬狗鱼，可去拉冬湖凑到 3 条。鱼和植物加成，顺路即可。'],
+  619:['大潮、玻璃辉节 · 鱼和矿石','在西北优先跑密信、买净化剑。若在东边，帕恩朵拉鱼巢补里尔鱼，或去挪亚洞窟补海星石。'],
+  704:['大潮、暗夜的蓄积日','去费扎恩关途中，在焚草沙丘亲采沙漠黍。欧西利斯村已补净化剑，看时间决定是否绕路。'],
+  718:['大潮、玻璃辉节','按库存补里尔鱼或海星石。还想买本月净化剑，可从西北绕到欧西利斯村。']
+};
+const harvests=all('[data-harvest]').map(box=>({box,original:[...box.childNodes]}));
 function linkDay(){
   const u=new URL('./',location.href);
   if(preferredDay && ch===chapterAt(preferredDay)?.id)u.searchParams.set('date',stamp(preferredDay));
@@ -86,9 +93,18 @@ function linkDay(){
   const bothWings=!!(saved.u8&&saved.u11), handedIn=!!(saved.a8&&saved.b8);
   $('openWings').textContent=bothWings?'双天翼兵已入队，检查上级票':'换章先收亚历珊德拉';
   $('firstWings').textContent=bothWings?'卡塔妮雅、亚历珊德拉都练枪 B 和飞行 C，名声 8 查看驭龙兵合格率。':'名声 6、支援 1，送鞑古扎鼠尾粟后邀请。卡塔妮雅查名声 7、支援 3。';
-  $('ready89').hidden=!handedIn;
+  const stocked=covered(9,saved,stock);
+  $('ready89').hidden=!handedIn||stocked;
+  $('stocked89').hidden=!handedIn||!stocked;
+  $('crews9').hidden=stocked;
+  for(const {box,original} of harvests){
+    const [title,body]=harvestAdvice[box.dataset.harvest];
+    if(stocked&&(handedIn||Number(box.dataset.harvest)>700))box.replaceChildren(node('b',title),body);
+    else box.replaceChildren(...original);
+  }
   $('initial89').hidden=handedIn;
   const needsGar=team.useAxe&&!saved.u15;
+  $('stockGar').hidden=!needsGar;
   $('fishHold').textContent=needsGar?'大刀还没入队。先留 2 条，下面只填战备可用量。例如身上有 8 条，就填 6。':'只填战备可用量。已经交给大刀的鱼不用再扣。';
   $('bowNote9').textContent=team.useBow?(saved.u16?'皮特鲁已入队。箭 B 后考狙击手，与莉利安轮换。':'皮特鲁名声 7、支援 3。先接委托，再去艾基纳山取幻之津吉。不必准备三把铁弓。'):
     (saved.u9?'努佐已加入，箭 B、马术 D 考森林骑士。':'努佐名声 6、支援 1。下层酒馆买鱼酱 50G 送他，交普通铁弓 ×3。');
@@ -129,9 +145,26 @@ function dispatch(){
       '西北收洛卡、雀鳝。西南派兵收毒石，沙漠黍可等七月西行。';
     $('forward').textContent='战备 640 点已计入当前名声。'+(rank===8?'距 9 还差 600 以内，过关开第五队。':'按当前库存调整派兵。');
   }
+  if(ch===8&&saved.a8&&saved.b8&&covered(9,saved,stock)){
+    $('heading').textContent='第 8 章已交，第 9 章已备齐';
+    $('objective').textContent=(saved.u8&&saved.u11?'双天翼兵练枪 B、飞行 C。':'')+
+      (progress.fog?'大回廊已经到过。':'先确认大回廊到达。')+
+      (result.send.length?'第 10、11 章各两项，按下方缺口派队。还没到焚草沙丘就等七月西行。':'第 10、11 章都已备齐，可以收队。');
+    $('forward').textContent='6/30 主战 +600，7/1 两项再加 670。'+(rank===8?'距升级差 600 以内，过关开第五队，否则七月交完也够。':'在帝都上层找波拿帕尔特交付。');
+  }
+  if(ch===9&&covered(9,saved,stock)){
+    $('forward').textContent=(saved.a9&&saved.b9?'两项都已交。':'本章材料已齐，去帝都上层找波拿帕尔特。')+
+      (result.send.length?'按库存派兵备第 10、11 章。':'第 10、11 章已备齐，收回出战队。');
+  }
   if(ch===7&&rank>=7)$('objective').textContent='名声 7 可派 4 队。优先补本章两项，再收硬鱼和拉冬泥鳅。已够的先回帝都上层交付。';
   const out=$('orders');
   out.replaceChildren();
+  if(ch===8&&result.reserved.some(m=>m.ch===9)){
+    const pending=result.reserved.filter(m=>m.ch===9);
+    const line=node('div',undefined,'readyline');
+    line.append(node('b','7/1 待交　'),node('span',pending.map(m=>m.name+' ×'+m.qty).join('、')+'。帝都上层找波拿帕尔特。'));
+    out.append(line);
+  }
   if(result.ready.length){
     const ready=node('div',undefined,'readyline');
     ready.append(node('b','可以交付　'),node('span',result.ready.map(m=>m.name).join('、')+'，回帝都上层找波拿帕尔特。'));
@@ -152,14 +185,13 @@ function dispatch(){
       [7,8,9].includes(ch) && m.key==='a8'?'南海 25% · 已在北海选庞加湾 30%':
       ch===8&&m.key==='b8'?'拉冬泥鳅 75% · 同处拉冬狗鱼 20%，留 3 条换剑':
       [8,9].includes(ch)&&m.key==='b9'&&teamFor(chosenMode()).useAxe&&!saved.u15?'雀鳝 30% · 给大刀另留 2 条，下面填扣除后库存':
-      ch===9&&m.key==='a10'?'沙漠黍 95% · 托巴霖村 30G，限 10 份／章':
-      ch===9&&m.key==='b10'?'派兵 99% · 自采 49%，顺路可选虫穴 90%':
+      [8,9].includes(ch)&&dispatchTips[m.key]?dispatchTips[m.key]:
       m.mode1+' '+m.rate1+'%　备选 '+m.other;
     info.append(node('span',details));
     card.append(node('i',String(i+1).padStart(2,'0')),info,node('em','↓'));
     out.append(card);
   });
-  if(!result.send.length)out.append(node('div','本章及随后两章的材料已备好。完成交付后再勾选，别耽误限时事件。','readyline'));
+  if(!result.send.length)out.append(node('div','已备好本章和接下来要用的材料。实际交付后再勾选，主战前记得召回出战队。','readyline'));
   if(ch===5)out.append(node('div',(!saved.a5?'教学交过就勾选菱花，腾出一队提前收下章材料。':'')+'材料够了就换点，主战前召回要上场的军团兵。','orderhelp'));
   const gap=$('gap'), needed=Number(gap.value);
   gap.disabled=rank===12;gap.max=rank===1?800:1000;
@@ -205,6 +237,9 @@ function refresh(){
     const n=Math.max(0,m.qty-(Number(stock[m.key])||0)), checked=!!saved[m.key];
     if(input!==document.activeElement)input.value=stock[m.key]??'';
     input.disabled=checked;
+    const report=card.querySelector('[data-shared]');
+    report.disabled=m.ch>ch&&!checked;
+    report.title=report.disabled?'第 '+m.ch+' 章开放后再勾选':'';
     $('diff-'+m.key).textContent=checked?'已回报':!n?'已备齐':'缺 '+n;
     card.classList.toggle('checked',checked);
     card.classList.toggle('enough',!n&&!checked);

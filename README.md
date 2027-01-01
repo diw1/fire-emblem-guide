@@ -3,6 +3,7 @@
 《火焰之纹章 万缕千丝 / 万紫千红》困难经典中文攻略。网页使用游戏内日期。
 
 - [赛奥朵拉篇 · 逐日行动表](https://diw1.github.io/fire-emblem-guide/theodora/) 依游戏章节和日期列出主战、赠礼、交涉、战备和外传。
+- [第 8 章名声 8 · 第 9 章已备齐，7/1 待交](https://diw1.github.io/fire-emblem-guide/theodora/?chapter=8&fame=8&team=dadao&done=a8,b8,u8,u11&ready=9) 在下方进度基础上，首次打开至少记洛卡 35、柯夏鲁雀鳝 10。更高库存与手动修正保留。日程与战备页按缺口安排第 10、11 章，7/1 实际交付再勾选。
 - [第 8 章、名声 8 · 大刀与努佐](https://diw1.github.io/fire-emblem-guide/theodora/?chapter=8&fame=8&team=dadao&done=a8,b8,u8,u11) 将第八章两项战备和两名天翼兵合入本机记录。保留已经走到的更晚日期和更高名声。普通入口不会自动勾选。
 - [第八章净化剑来源](https://diw1.github.io/fire-emblem-guide/theodora/supply.html?chapter=8&team=dadao#swords89) · [第九章逐周路线与限期任务](https://diw1.github.io/fire-emblem-guide/theodora/supply.html?chapter=9&team=dadao#c9) · [第 8、9 章 A4 勾选表](https://diw1.github.io/fire-emblem-guide/theodora/Theodora-89.pdf) 共三页，62 个复选框和一组密信去向单选。
 - [第 7 章、名声 6 · 今日行动](https://diw1.github.io/fire-emblem-guide/theodora/?chapter=7&fame=6) 沿用本机选定的阵容。同章保留所选日期，跨章从 4/21 开始。
