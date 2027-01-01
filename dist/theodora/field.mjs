@@ -54,7 +54,7 @@ export const plans={
   6:['招兵、取玉钢，给两场限时活动留空','先找波拿帕尔特听特别赛消息。教学到雷基亚镇招兵，顺路往东南备货。4/6 晚和 4/10 午都回帝都。','沿送行岩、佩鲁萨海岬一带，各备 30 个太阳果和肉鲣。西北的异教徒洞窟打沙虫，给哪吒留 3 份肉。'],
   7:['先跑东南，再去西南备泥鳅','开局先在市街找亚历珊德拉，再去贫民窟看闪圈。东南派两队，西南派一队。硬鱼可亲自采，升名声 7 后再派第 4 队。','拉冬泥鳅 35、硬鱼 10。派兵满载就重派，5/7 中午前留出回城时间。'],
   8:['先确认大回廊到达，再分队收鱼','先在下层接巨兽、潮虫。西南到观月岭、大回廊，任务栏打勾再离开。6/15 中午要在帝都。','西北贝拉托利之谷备洛卡 35，佐托湖备柯夏鲁雀鳝 10。已用掉的招募材料不计入库存。'],
-  9:['先做西北两项，再往沙漠','洛卡和雀鳝齐了就转线。7/31 结束后直接到 8/25。','去西边备沙漠黍 35。回城途中在鲁贝斯之森派兵收毒石 35。'],
+  9:['先往西到费扎恩关，7/8 回帝都','主线写「前往昆仑之乡」。先到费扎恩关，确认到达后离开。7/9、7/10 连续两天中午观战。7/31 中午截止，打完跳到 8/25。','焚草沙丘备沙漠黍 35。另派一队到西南鲁贝斯之森收毒石 35。'],
   10:['出海的事办完再借船','近海目标优先，去帝都斗技场附近答应借船前，确认里尔鱼的数量。9/2–8 找蕾达会推进至 9/9。','备里尔鱼 35、海星石 35。还没石头可走陆路去挪亚洞窟。'],
   11:['最后两项，先查早前的存货','海上未办完就先看船是否归还。海星石也能在挪亚洞窟派兵取得。','10/15 前尽量把长途收集收尾。第 12 章回城交齐，和凯伊对话放在最后。'],
   12:['离城前回报，先别找凯伊','第 12 章没有新增战备。14 项可跨章交，游戏内总期限 10/24。','按缺口补采。兵种已经解锁的话，先保住城外外传、招募和主力装备。']
@@ -64,13 +64,15 @@ export function remaining(list,checked,stock){
 }
 export function adviceFor(ch,checked,stock,rank){
   const current=remaining(materials.filter(m=>m.ch<=ch),checked,stock);
-  const next=remaining(materials.filter(m=>m.ch>ch && m.ch<=ch+2),checked,stock);
+  const next=remaining(materials.filter(m=>m.ch>ch && m.ch<=ch+(ch===8&&rank>=9?3:2)),checked,stock);
   const due=current.filter(m=>m.missing>0).sort((a,b)=>b.ch-a.ch||b.renown-a.renown);
   if(ch===5)next.sort((a,b)=>a.ch-b.ch||Number(b.key==='b6')-Number(a.key==='b6'));
   // Old unchecked tasks can predate the player's first visit. Prioritize these two chapters.
   if(ch===7)next.sort((a,b)=>a.ch-b.ch||Number(b.key==='b8')-Number(a.key==='b8'));
   const upcoming=next.filter(m=>m.missing>0);
-  const targets=[7,8].includes(ch)
+  const targets=[8,9].includes(ch)
+    ?[...due.filter(m=>m.ch===ch),...upcoming,...due.filter(m=>m.ch<ch)]
+    :ch===7
     ?[...due.filter(m=>m.ch===ch),...upcoming.filter(m=>m.ch===ch+1),
       ...due.filter(m=>m.ch<ch),...upcoming.filter(m=>m.ch>ch+1)]
     :[...due,...upcoming];
@@ -80,14 +82,15 @@ export function adviceFor(ch,checked,stock,rank){
 // The displayed gap is the player's live balance. Only count unreported jobs from
 // this chapter in this forecast. The pre-existing lifetime totals remain separate.
 export function chapterForecast(ch,rank,checked,gap){
-  if(![7,8].includes(ch))return '';
+  if(![7,8,9].includes(ch))return '';
   const open=materials.filter(m=>m.ch===ch&&!checked[m.key]);
   const available=open.reduce((n,m)=>n+m.renown,0);
-  const summary=(open.length?'第 '+ch+' 章还可交 '+open.length+' 项，'+(5500*open.length).toLocaleString('en-US')+'G、名声 +'+available+'。':'本章战备已全部回报。')+'主战另加 600。';
+  const main=ch===9?700:600;
+  const summary=(open.length?'第 '+ch+' 章还可交 '+open.length+' 项，'+(5500*open.length).toLocaleString('en-US')+'G、名声 +'+available+'。':'本章战备已全部回报。')+'主战另加 '+main+'。';
   if(rank===12)return summary+'名声已满，可按经费决定。';
   const needed=Number(gap);
   if(!Number.isInteger(needed)||needed<=0||needed>(rank===1?800:1000)){
-    const floor=available+600>=(rank===1?800:1000)?'按未勾项目，交完再过关至少升到名声 '+(rank+1)+'。':'';
+    const floor=available+main>=(rank===1?800:1000)?'按未勾项目，交完再过关至少升到名声 '+(rank+1)+'。':'';
     return summary+floor+'填升级差额可看战前缺口。';
   }
   function target(points){
@@ -96,5 +99,6 @@ export function chapterForecast(ch,rank,checked,gap){
     while(r<12 && xpAt(r+1)<=xp)r++;
     return '名声 '+r+(r<12?'（再差 '+(xpAt(r+1)-xp)+'）':'');
   }
-  return summary+'仅算这两笔来源，交完战备到'+target(available)+'，过关到'+target(available+600)+'。';
+  if(!open.length)return summary+'按目前的差额，过关到'+target(main)+'。';
+  return summary+'仅算这两笔来源，交完战备到'+target(available)+'，过关到'+target(available+main)+'。';
 }

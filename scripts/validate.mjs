@@ -9,7 +9,7 @@ import {materials,adviceFor,dispatchLimit,recruitRank,xpAt,deadlineTasks,chapter
 const root = fileURLToPath(new URL('../dist/', import.meta.url));
 const dir='theodora/';
 const files=['.nojekyll','icon.svg','index.html','styles.css','theodora'];
-const queen=['Theodora-78.pdf','Theodora-field.pdf','supply.html','supply.mjs','supply.css','field.mjs','Theodora-14.pdf','app.mjs','guide.html','index.html','insignia.svg','plan.css','route.mjs'];
+const queen=['Theodora-89.pdf','Theodora-78.pdf','Theodora-field.pdf','supply.html','supply.mjs','supply.css','field.mjs','Theodora-14.pdf','app.mjs','guide.html','index.html','insignia.svg','plan.css','route.mjs'];
 assert.deepEqual((await readdir(root)).sort(),files.sort(),'Unexpected publishing artifact');
 assert.deepEqual((await readdir(path.join(root,dir))).sort(),queen.sort(),'Check contents of the queen guide');
 const assets=new Set([...files,...queen.map(f=>dir+f)]);
@@ -152,16 +152,16 @@ assert.equal(adviceFor(12,Object.fromEntries(materials.map(m=>[m.key,true])),{},
 // Theodora, chapters 7 and 8. Keep the Sunday and chapter-boundary gift resets distinct.
 for(const [from,to] of [[420,421],[421,422],[528,601],[602,603]])assert.notEqual(period(from),period(to));
 assert.equal(period(601),period(602));
-for(const [d,skill] of [[507,'箭术 +15、重装术 +10'],[615,'斧术 +25、马术 +20']]){
+for(const [d,skill] of [[507,'箭术 +15、重装术 +10'],[615,'斧术 +25、马术 +20'],[709,'剑术 +25、箭术 +20'],[710,'斧术 +15、格斗术 +10']]){
   const matches=events.filter(e=>e.key==='stand'+d);
   assert.equal(matches.length,1);
   assert.equal(matches[0].start,d);
   assert.equal(matches[0].end,d);
   assert(matches[0].text.includes(skill)&&matches[0].note==='12:00–17:59');
 }
-assert.deepEqual(events.filter(e=>e.key.startsWith('feast')).map(e=>e.start),[424,511,517,614,617]);
-assert.deepEqual(events.filter(e=>e.key.startsWith('tide')).map(e=>e.start),[421,506,520,604,619]);
-for(const n of [421,422,429,504,506,507,513,520,527,528,601,603,604,610,614,615,617,619,624,629,630])
+assert.deepEqual(events.filter(e=>e.key.startsWith('feast')).map(e=>e.start),[424,511,517,614,617,717,726]);
+assert.deepEqual(events.filter(e=>e.key.startsWith('tide')).map(e=>e.start),[421,506,520,604,619,704,718]);
+for(const n of [421,422,429,504,506,507,513,520,527,528,601,603,604,610,614,615,617,619,620,624,627,629,630,701,704,707,708,709,710,715,717,718,722,726,729,730,731])
   assert(milestones.some(m=>m[0]===n));
 assert(milestones.every(([day],i)=>!i||milestones[i-1][0]<day));
 assert.equal(candidates(528,{},6).some(p=>p.id===11),false);
@@ -182,6 +182,30 @@ assert.match(chapterForecast(7,6,{},641),/交完战备到名声 6（再差 1）.
 assert.match(chapterForecast(7,6,{a7:true},1000),/过关到名声 6（再差 80）/);
 assert.match(chapterForecast(8,7,{},100),/过关到名声 9/);
 assert.match(chapterForecast(8,12,{},''),/名声已满/);
+for(const id of ['c9','battle9','swords89','due89','later9','forest9','fishHold','bowNote9','axeNote9','pairPDF'])
+  assert(field.ids.includes(id),'Missing field link '+id);
+for(const word of ['欧西利斯村','贝尼拉关','马恩城郭','费扎恩关','迷途之森','翠岚宝珠','沙拉曼达','安宁之露','拉冬狗鱼','失踪马车的秘密','7/31 12:00'])
+  assert(field.html.includes(word),'Missing '+word);
+assert.deepEqual([630,701,708,715,722,729].map(weekday),[6,0,0,0,0,0]);
+assert.notEqual(period(630),period(701));
+assert.equal(dates[dates.indexOf(731)+1],825);
+const dd=teamFor('dadao');
+assert(dd.useAxe&&!dd.useBow&&dd.members.length===14);
+assert(!candidates(630,{},8,{},dd.members).some(x=>x.id===9));
+assert(candidates(701,{g9:true},8,{},dd.members).some(x=>x.id===9&&x.canFame&&x.canBond));
+const handedIn={a8:true,b8:true};
+assert.deepEqual(adviceFor(8,handedIn,{},8).send.map(m=>m.key),['a9','b9','a10','b10']);
+assert.deepEqual(adviceFor(8,handedIn,{},9).send.map(m=>m.key),['a9','b9','a10','b10','a11']);
+assert.deepEqual(adviceFor(9,handedIn,{},8).send.map(m=>m.key),['b9','a9','a10','b10']);
+assert.deepEqual(adviceFor(9,handedIn,{b9:10,a9:35},9).send.slice(0,4).map(m=>m.key),['a10','b10','a11','b11']);
+assert.match(chapterForecast(8,8,handedIn,601),/过关到名声 8（再差 1）/);
+assert.match(chapterForecast(8,8,handedIn,600),/过关到名声 9/);
+assert.match(chapterForecast(9,8,{},670),/名声 \+670。主战另加 700.*交完战备到名声 9/);
+assert.match(chapterForecast(9,8,{b9:true},321),/交完战备到名声 8（再差 1）/);
+assert.match(chapterForecast(9,9,{a9:true,b9:true},700),/过关到名声 10/);
+const sheet89=await readFile(path.join(root,dir,'Theodora-89.pdf'));
+assert(sheet89.subarray(0,5).toString()==='%PDF-'&&sheet89.length>100000);
+assert.equal((sheet89.toString('latin1').match(/\/Subtype \/Widget\b/g)||[]).length,65);
 const sheet78=await readFile(path.join(root,dir,'Theodora-78.pdf'));
 assert(sheet78.subarray(0,5).toString()==='%PDF-'&&sheet78.length>100000);
 assert.equal((sheet78.toString('latin1').match(/\/Subtype \/Widget\b/g)||[]).length,53);
@@ -190,4 +214,4 @@ assert(companion.subarray(0,5).toString()==='%PDF-' && companion.length>100000);
 const pdf=await readFile(path.join(root,dir,'Theodora-14.pdf'));
 assert(pdf.subarray(0,5).toString()==='%PDF-' && pdf.length>200000);
 assert((await load(dir+'plan.css')).includes('url(./insignia.svg)'));
-console.log('PASS',docs.size,'pages,',checked,'links/assets,',dates.length,'time selections, 4 lineups of 14, 14 supplies, 29 towns, 3 PDFs, event & support rules.');
+console.log('PASS',docs.size,'pages,',checked,'links/assets,',dates.length,'time selections, 4 lineups of 14, 14 supplies, 29 towns, 4 PDFs, event & support rules.');

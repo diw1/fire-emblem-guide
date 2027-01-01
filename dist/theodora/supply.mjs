@@ -25,10 +25,10 @@ let stock=field.stock||{};
 const preferredDay=parseDate(query.get('date')) ?? (dates.includes(progress.date)?progress.date:null);
 const initial=Number(query.get('chapter')) || chapterAt(preferredDay)?.id || Number(progress.date?0:saved.hire);
 let ch=valid(initial,5,12)?initial:5;
-let rank=[query.get('fame'),progress.fame,field.rank].map(Number).find(n=>valid(n,1,12)) || ([7,8].includes(ch)?6:2);
+let rank=[query.get('fame'),progress.fame,field.rank].map(Number).find(n=>valid(n,1,12)) || ([8,9].includes(ch)?7:ch===7?6:2);
 const reportSignature=()=>materials.filter(m=>saved[m.key]).map(m=>m.key).join('.');
 const gapForRank=()=>valid(field.gap,1,rank===1?800:1000) && field.rank===rank &&
-  (![7,8].includes(ch) || (field.reported===reportSignature()&&field.gapChapter===ch))?field.gap:'';
+  (![7,8,9].includes(ch) || (field.reported===reportSignature()&&field.gapChapter===ch))?field.gap:'';
 let tag='all';
 function node(type,text,cls=''){
   const n=document.createElement(type);
@@ -65,21 +65,35 @@ function linkDay(){
   $('mealTip').textContent=dinner.length?'先送首礼，女王优先带'+dinner.slice(0,2).map(p=>p.name).join('、')+'同桌。':'支援已够就先办交涉。';
   const bowNote=team.useBow?' 选了皮特鲁，免留换弓的 18 朵菱花。':' 决定招努佐，才要另留 18 朵菱花换弓。';
   $('fish').textContent=(saved.u15?'大刀已入队。库存只填交鱼后剩下的数量。':(team.useAxe?'已选大刀。':'想换下班迪兹，可先练大刀。')+'第 5 章送微甜的烤点心（30G），名声 5、支援 2，交 2 条柯夏鲁雀鳝。第 9 章战备另交 10 条。西桥收白鳟时顺手留，不够再去南边柯夏鲁湖。')+bowNote;
-  const current=ch===7||ch===8, detail=ch===7||ch===8||ch===9;
-  $('jump78').hidden=!detail;
-  $('go78').href=ch===7?'#c7':'#c8';
-  $('branch78').href=ch===7?'#port7':'#letter';
-  $('branch78').textContent=ch===7?'港口到期任务':'密信选择';
-  $('main78').href=ch===7?'#battle7':'#battle8';
-  $('main78').textContent=ch===9?'上章雾战':'主战';
-  $('go78').textContent=ch===9?'上章路线':'第 '+ch+' 章周计划';
-  $('fieldPDF').href=detail?'./Theodora-78.pdf':'./Theodora-field.pdf';
-  $('fieldPDF').textContent=detail?'7、8 章 PDF ↓':'下载 PDF ↓';
-  for(const a of all('.current-timing'))a.href=detail?$('go78').href:'#timing';
-  const lead=ch===7?'c7':'c8',other=ch===7?'c8':'c7';
-  const placement=detail?$('order'):$('clothes');
-  if(placement.nextElementSibling!==$(detail?lead:'c7'))
-    placement.after($(detail?lead:'c7'),$(detail?other:'c8'));
+  const current=[7,8,9].includes(ch), pair=ch===8||ch===9;
+  $('jump78').hidden=!current;
+  $('go78').href='#c'+(current?ch:7);
+  $('branch78').href=ch===9?'#due89':ch===8?'#letter':'#port7';
+  $('branch78').textContent=ch===9?'7/31 到期':ch===8?'密信选择':'港口到期任务';
+  $('bladeJump').hidden=!pair;
+  $('main78').href='#battle'+(current?ch:7);
+  $('main78').textContent=ch===9?'通道与主战':'主战';
+  $('go78').textContent='第 '+ch+' 章周计划';
+  $('fieldPDF').href=pair?'./Theodora-89.pdf':current?'./Theodora-78.pdf':'./Theodora-field.pdf';
+  $('fieldPDF').textContent=pair?'8、9 章 PDF ↓':current?'7、8 章 PDF ↓':'下载 PDF ↓';
+  $('pairPDF').href=$('fieldPDF').href;
+  $('pairPDF').textContent=$('fieldPDF').textContent;
+  for(const a of all('.current-timing'))a.href=current?$('go78').href:'#timing';
+  const order=ch===9?[9,8,7]:ch===8?[8,9,7]:[7,8,9];
+  const placement=current?$('order'):$('clothes');
+  if(placement.nextElementSibling!==$('c'+order[0]))
+    placement.after(...order.map(i=>$('c'+i)));
+  const bothWings=!!(saved.u8&&saved.u11), handedIn=!!(saved.a8&&saved.b8);
+  $('openWings').textContent=bothWings?'双天翼兵已入队，检查上级票':'换章先收亚历珊德拉';
+  $('firstWings').textContent=bothWings?'卡塔妮雅、亚历珊德拉都练枪 B 和飞行 C，名声 8 查看驭龙兵合格率。':'名声 6、支援 1，送鞑古扎鼠尾粟后邀请。卡塔妮雅查名声 7、支援 3。';
+  $('ready89').hidden=!handedIn;
+  $('initial89').hidden=handedIn;
+  const needsGar=team.useAxe&&!saved.u15;
+  $('fishHold').textContent=needsGar?'大刀还没入队。先留 2 条，下面只填战备可用量。例如身上有 8 条，就填 6。':'只填战备可用量。已经交给大刀的鱼不用再扣。';
+  $('bowNote9').textContent=team.useBow?(saved.u16?'皮特鲁已入队。箭 B 后考狙击手，与莉利安轮换。':'皮特鲁名声 7、支援 3。先接委托，再去艾基纳山取幻之津吉。不必准备三把铁弓。'):
+    (saved.u9?'努佐已加入，箭 B、马术 D 考森林骑士。':'努佐名声 6、支援 1。下层酒馆买鱼酱 50G 送他，交普通铁弓 ×3。');
+  $('axeNote9').textContent=team.useAxe?(saved.u15?'大刀已入队。练斧 B 考勇士，雀鳝只需战备的 10 条。':'大刀名声 5、支援 2。先在酒馆买微甜的烤点心 30G，交 2 条雀鳝。计入战备一共 12 条。'):'班迪兹名声 8、支援 1，送南洋冒险奇谭。若还在预选赛，等退赛后再谈。';
+  $('bowShops').hidden=team.useBow||!!saved.u9;
   $('bowNote7').textContent=team.useBow?'你选了皮特鲁。名声 7、支援 3 后接本人委托，不用另收换弓的菱花。':
     '要招努佐，现在用菱花 ×6 在旺达尔商会换第二把普通铁弓。缺一把可查第 7 章起帝都武器店，原价 1,500G，普通版库存 1 把。';
   $('bowNote8').textContent=team.useBow?
@@ -87,7 +101,7 @@ function linkDay(){
     '努佐第 9 章起能招，名声 6、支援 1。第三把普通铁弓用菱花 ×6 换。准备普通版共 3 把，另留鱼酱 1 份首礼。';
   const nextHire=firstUnmet(ch);
   if(current)$('fish').textContent=(team.useAxe?(saved.u15?'大刀已在队，雀鳝留给战备。':'要招大刀先留 2 条雀鳝，战备另留 10 条。'):'班迪兹名声 8、支援 1，若预选赛未结束等退赛后再谈。')+
-    (nextHire?' '+nextHire:'')+(team.useBow?' 皮特鲁用点心补到支援 3。':' 努佐的普通铁弓与鱼酱分开留。');
+    (nextHire?' '+nextHire:'')+(team.useBow?(saved.u16?'':' 皮特鲁用点心补到支援 3。'):saved.u9?' 努佐已入队。':' 努佐的普通铁弓与鱼酱分开留。');
   for(const a of all('#timing a, .chapter78 .schedule a, .read78')){
 
     const other=new URL(a.href);
@@ -106,6 +120,15 @@ function dispatch(){
   $('datehint').textContent=md(chapter.start)+' - '+md(chapter.end)+'　'+limit+' 个派兵位 · '+(ch===5?'第 6 章才可招新兵':'招募最高 '+recruitRank(rank)+' 阶')+'。章节按预览切换。';
   $('objective').textContent=fifthDone?'按未备齐的材料重新派队。别漏掉占卜和需要白天回报的支线。':today;
   $('forward').textContent=(ch<11?'下一章　':'收尾　')+next;
+  if(ch===8&&rank>=7)$('objective').textContent='西南先到大回廊，再去拉冬湖收泥鳅，留 3 条拉冬狗鱼换净化剑。6/15 中午回帝都，随后往西北取密信。';
+  if(ch===8&&saved.a8&&saved.b8){
+    $('heading').textContent='本章战备已交，提前派队';
+    $('objective').textContent=(saved.u8&&saved.u11?'双天翼兵练枪 B、飞行 C。':'')+
+      (progress.fog?'大回廊已经到过。':'先确认大回廊到达。')+
+      (progress.cleanseTrade?'':'拉冬狗鱼够 3 条就去商会换净化剑。')+
+      '西北收洛卡、雀鳝。西南派兵收毒石，沙漠黍可等七月西行。';
+    $('forward').textContent='战备 640 点已计入当前名声。'+(rank===8?'距 9 还差 600 以内，过关开第五队。':'按当前库存调整派兵。');
+  }
   if(ch===7&&rank>=7)$('objective').textContent='名声 7 可派 4 队。优先补本章两项，再收硬鱼和拉冬泥鳅。已够的先回帝都上层交付。';
   const out=$('orders');
   out.replaceChildren();
@@ -126,7 +149,11 @@ function dispatch(){
       ch===5 && m.key==='a6'?'经赞塔关，顺做洞窟调查':
       ch===5 && m.key==='b5'?'帝都正西第一个鱼点，白鳟 50%':
       ch===7 && m.key==='b8'?'拉冬湖 75% · 没到湖边先派帝都东桥 40%':
-      [7,8].includes(ch) && m.key==='a8'?'南海 25% · 已在北海选庞加湾 30%':
+      [7,8,9].includes(ch) && m.key==='a8'?'南海 25% · 已在北海选庞加湾 30%':
+      ch===8&&m.key==='b8'?'拉冬泥鳅 75% · 同处拉冬狗鱼 20%，留 3 条换剑':
+      [8,9].includes(ch)&&m.key==='b9'&&teamFor(chosenMode()).useAxe&&!saved.u15?'雀鳝 30% · 给大刀另留 2 条，下面填扣除后库存':
+      ch===9&&m.key==='a10'?'沙漠黍 95% · 托巴霖村 30G，限 10 份／章':
+      ch===9&&m.key==='b10'?'派兵 99% · 自采 49%，顺路可选虫穴 90%':
       m.mode1+' '+m.rate1+'%　备选 '+m.other;
     info.append(node('span',details));
     card.append(node('i',String(i+1).padStart(2,'0')),info,node('em','↓'));
@@ -148,9 +175,9 @@ function dispatch(){
     while(end<12 && xpAt(end+1)<=projected)end++;
     forecast='按库存，现在可交 '+readyPoints+' 点。'+(end>rank?'未交项目全清可到名声 '+end+'。':'未交项目全清后，离名声 '+(rank+1)+' 还差 '+(needed-reward)+' 点。');
   }else forecast='填「距升级还差」后可估算等级。'+(rank===2?'名声 3 多一道菜单，名声 4 可考中级，名声 5 多一个派兵位。':rank<5?'名声 5 可同时派 3 队，并开放激励演讲。':rank<8?'名声 7 可派 4 队，名声 8 可考上级。':'名声 9 可派满 5 队。');
-  const current=ch===7||ch===8;
+  const current=[7,8,9].includes(ch);
   $('projection78').hidden=!current;
-  $('projection78').textContent=current?chapterForecast(ch,rank,saved,gap.value)+' 交付后按游戏重新填写差额。':'';
+  $('projection78').textContent=current?chapterForecast(ch,rank,saved,gap.value)+(rank<12?' 交付后按游戏重新填写差额。':''):'';
   $('history78').hidden=!current;
   const totals=$('rankline').parentNode;
   if(current&&totals.parentNode!==$('history78'))$('history78').append(totals);
@@ -192,7 +219,7 @@ function adjust(){
   const prev=rank,prevChapter=ch;
   rank=Number($('fame').value);
   ch=Number($('chapter').value);
-  if(rank!==prev||ch!==prevChapter&&[ch,prevChapter].some(x=>[7,8].includes(x)))$('gap').value='';
+  if(rank!==prev||ch!==prevChapter&&[ch,prevChapter].some(x=>[7,8,9].includes(x)))$('gap').value='';
   const u=new URL(location.href);
   u.searchParams.set('chapter',ch);
   u.searchParams.set('fame',rank);
@@ -223,7 +250,7 @@ for(const b of all('#filters button'))b.onclick=()=>filter(b.dataset.tag);
 for(const b of all('input[data-shared]'))b.onchange=()=>{
   const key=b.dataset.shared;
   saved=load(guideKey)??saved;
-  if([7,8].includes(ch)&&/^[ab]\d+$/.test(key)&&!!saved[key]!==b.checked){
+  if([7,8,9].includes(ch)&&/^[ab]\d+$/.test(key)&&!!saved[key]!==b.checked){
     $('gap').value='';
     save();
   }

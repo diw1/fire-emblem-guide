@@ -3,6 +3,8 @@
 《火焰之纹章 万缕千丝 / 万紫千红》困难经典中文攻略。网页使用游戏内日期。
 
 - [赛奥朵拉篇 · 逐日行动表](https://diw1.github.io/fire-emblem-guide/theodora/) 依游戏章节和日期列出主战、赠礼、交涉、战备和外传。
+- [第 8 章、名声 8 · 大刀与努佐](https://diw1.github.io/fire-emblem-guide/theodora/?chapter=8&fame=8&team=dadao&done=a8,b8,u8,u11) 将第八章两项战备和两名天翼兵合入本机记录。保留已经走到的更晚日期和更高名声。普通入口不会自动勾选。
+- [第八章净化剑来源](https://diw1.github.io/fire-emblem-guide/theodora/supply.html?chapter=8&team=dadao#swords89) · [第九章逐周路线与限期任务](https://diw1.github.io/fire-emblem-guide/theodora/supply.html?chapter=9&team=dadao#c9) · [第 8、9 章 A4 勾选表](https://diw1.github.io/fire-emblem-guide/theodora/Theodora-89.pdf) 共三页，62 个复选框和一组密信去向单选。
 - [第 7 章、名声 6 · 今日行动](https://diw1.github.io/fire-emblem-guide/theodora/?chapter=7&fame=6) 沿用本机选定的阵容。同章保留所选日期，跨章从 4/21 开始。
 - [第七章的回城日与风弓](https://diw1.github.io/fire-emblem-guide/theodora/supply.html?chapter=7&fame=6#c7) 和[第八章的大回廊与密信](https://diw1.github.io/fire-emblem-guide/theodora/supply.html?chapter=8#c8)。[三页 A4 勾选表](https://diw1.github.io/fire-emblem-guide/theodora/Theodora-78.pdf) 有 50 个勾选框和一项交信记录。
 - [第 5 章、名声 2 · 提前招大刀](https://diw1.github.io/fire-emblem-guide/theodora/?chapter=5&fame=2&team=dadao) 保留莉利安与努佐。也可切换为[大刀和皮特鲁都早招](https://diw1.github.io/fire-emblem-guide/theodora/?chapter=5&fame=2&team=early)。
@@ -20,7 +22,7 @@
 
 逐日表的「十四人阵容」可选择提前招大刀、皮特鲁、两人都换或保留原阵容。换人保留各自的首礼、支援、入队和委托进度。原招募大表和五页 PDF 展示原阵容。定位章节会优先恢复同章节的已选日期，指定日期则跳到当天。
 
-战备页输入库存，在实际交付后勾选该项。第 7、8 章分别显示本章战备加主战的预估和历章战备的汇总，两种口径有重叠。交付后按游戏更新当前名声和升级差额。招募和强化如果用掉同类材料，记得更新剩余库存。第 8、9 章在日程中记录密信交给谁，第 10、11 章会按所选分支提醒。PDF 进度单独保存在文件里。
+战备页输入库存，在实际交付后勾选该项。第 7 至 9 章分别显示本章战备加主战的预估和历章战备的汇总，两种口径有重叠。交付后按游戏更新当前名声和升级差额。招募和强化如果用掉同类材料，记得更新剩余库存。第 8、9 章在日程中记录密信交给谁，第 10、11 章会按所选分支提醒。PDF 进度单独保存在文件里。
 
 ## 本地预览
 
